@@ -44,10 +44,10 @@ if ($display_chapters_dropdown):
     $chapters_list = get_categories($chapter_args);
     if ($chapters_list) {
         ?>
-         <h3>CHOOSE YOUR STARTING POINT</h3>
+         <h3><?php esc_html_e( 'CHOOSE YOUR STARTING POINT', 'toocheke-companion' ); ?></h3>
           <div class="chapter-inline-dropdown">
 	<select id="chapters-drodpown" onchange="document.location.href=this.options[this.selectedIndex].value" class="input-sm">
-	<option value="">Select Chapter</option>
+	<option value=""><?php esc_html_e( 'Select Chapter', 'toocheke-companion' ); ?></option>
 	<?php
 
         foreach ($chapters_list as $chapter) {

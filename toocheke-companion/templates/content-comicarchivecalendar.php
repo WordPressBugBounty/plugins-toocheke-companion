@@ -22,7 +22,7 @@ if (is_day() ):
 
       $templates->get_template_part('content', 'comicarchivetext');
       ?>
-      <a href="/comic">Back to Calendar</a>
+      <a href="/comic"><?php esc_html_e( 'Back to Calendar', 'toocheke-companion' ); ?></a>
       <?php
 else:
 ?>

@@ -79,35 +79,35 @@ trait Toocheke_Companion_Frontend_Display
                 $linkedin_url = 'https://www.linkedin.com/sharing/share-offsite/?url=' . $social_url;
 
                 if (get_option("toocheke-social-share-facebook") == 1) {
-                    $html = $html . "<a href='" . esc_url($facebook_url) . "' title='Share on Facebook' target='_blank'>" . wp_kses($facebook_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($facebook_url) . "' title='" . esc_attr__( 'Share on Facebook', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($facebook_button, $allowed_tags) . "</a>";
                 }
 
                 if (get_option("toocheke-social-share-twitter") == 1) {
-                    $html = $html . "<a href='" . esc_url($twitter_url) . "' title='Share on Twitter' target='_blank'>" . wp_kses($twitter_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($twitter_url) . "' title='" . esc_attr__( 'Share on Twitter', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($twitter_button, $allowed_tags) . "</a>";
                 }
 
                 if (get_option("toocheke-social-share-tumblr") == 1) {
-                    $html = $html . "<a href='" . esc_url($tumblr_url) . "' title='Share on Tumblr' target='_blank'>" . wp_kses($tumblr_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($tumblr_url) . "' title='" . esc_attr__( 'Share on Tumblr', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($tumblr_button, $allowed_tags) . "</a>";
                 }
 
                 if (get_option("toocheke-social-share-reddit") == 1) {
-                    $html = $html . "<a href='" . esc_url($reddit_url) . "' title='Share on Reddit' target='_blank'>" . wp_kses($reddit_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($reddit_url) . "' title='" . esc_attr__( 'Share on Reddit', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($reddit_button, $allowed_tags) . "</a>";
                 }
 
                 if (get_option("toocheke-social-share-threads") == 1) {
-                    $html = $html . "<a href='" . esc_url($threads_url) . "' title='Share on Threads' target='_blank'>" . wp_kses($threads_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($threads_url) . "' title='" . esc_attr__( 'Share on Threads', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($threads_button, $allowed_tags) . "</a>";
                 }
                 if (get_option("toocheke-social-share-bluesky") == 1) {
-                    $html = $html . "<a href='" . esc_url($bluesky_url) . "' title='Share on Bluesky' target='_blank'>" . wp_kses($bluesky_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($bluesky_url) . "' title='" . esc_attr__( 'Share on Bluesky', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($bluesky_button, $allowed_tags) . "</a>";
                 }
                 if (get_option("toocheke-social-share-whatsapp") == 1) {
-                    $html = $html . "<a href='" . esc_url($whatsapp_url) . "' title='Share on WhatsApp' target='_blank'>" . wp_kses($whatsapp_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($whatsapp_url) . "' title='" . esc_attr__( 'Share on WhatsApp', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($whatsapp_button, $allowed_tags) . "</a>";
                 }
                 if (get_option("toocheke-social-share-linkedin") == 1) {
-                    $html = $html . "<a href='" . esc_url($linkedin_url) . "' title='Share on LinkedIn' target='_blank'>" . wp_kses($linkedin_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($linkedin_url) . "' title='" . esc_attr__( 'Share on LinkedIn', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($linkedin_button, $allowed_tags) . "</a>";
                 }
                 if (get_option("toocheke-social-share-copy") == 1) {
-                    $html = $html . "<a id='copy-link' data-url='" . esc_url($comic_url) . "' href='javascript:;' title='Copy link'>" . wp_kses($copy_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a id='copy-link' data-url='" . esc_url($comic_url) . "' href='javascript:;' title='" . esc_attr__( 'Copy link', 'toocheke-companion' ) . "'>" . wp_kses($copy_button, $allowed_tags) . "</a>";
                 }
 
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $html is built from esc_url()'d hrefs and wp_kses()'d icon/image markup above; wp_kses_post() would strip the target="_blank" attribute these share links rely on.
@@ -179,41 +179,41 @@ trait Toocheke_Companion_Frontend_Display
                 $tipeee_url       = get_option("toocheke-support-link-tipeee");
 
                 if (! empty($buymeacoffee_url)) {
-                    $html = $html . "<a href='" . esc_url($buymeacoffee_url) . "' title='Support with Buy me a coffee' target='_blank'>" . wp_kses($buymeacoffee_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($buymeacoffee_url) . "' title='" . esc_attr__( 'Support with Buy me a coffee', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($buymeacoffee_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($gumroad_url)) {
-                    $html = $html . "<a href='" . esc_url($gumroad_url) . "' title='Support with Gumroad' target='_blank'>" . wp_kses($gumroad_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($gumroad_url) . "' title='" . esc_attr__( 'Support with Gumroad', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($gumroad_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($indiegogo_url)) {
-                    $html = $html . "<a href='" . esc_url($indiegogo_url) . "' title='Support with Indiegogo' target='_blank'>" . wp_kses($indiegogo_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($indiegogo_url) . "' title='" . esc_attr__( 'Support with Indiegogo', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($indiegogo_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($kickstarter_url)) {
-                    $html = $html . "<a href='" . esc_url($kickstarter_url) . "' title='Support with Kickstarter' target='_blank'>" . wp_kses($kickstarter_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($kickstarter_url) . "' title='" . esc_attr__( 'Support with Kickstarter', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($kickstarter_button, $allowed_tags) . "</a>";
                 }
                 if (! empty($kofi_url)) {
-                    $html = $html . "<a href='" . esc_url($kofi_url) . "' title='Support with Ko-fi' target='_blank'>" . wp_kses($kofi_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($kofi_url) . "' title='" . esc_attr__( 'Support with Ko-fi', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($kofi_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($liberapay_url)) {
-                    $html = $html . "<a href='" . esc_url($liberapay_url) . "' title='Support with Liberapay' target='_blank'>" . wp_kses($liberapay_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($liberapay_url) . "' title='" . esc_attr__( 'Support with Liberapay', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($liberapay_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($patreon_url)) {
-                    $html = $html . "<a href='" . esc_url($patreon_url) . "' title='Support with Patreon' target='_blank'>" . wp_kses($patreon_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($patreon_url) . "' title='" . esc_attr__( 'Support with Patreon', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($patreon_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($paypal_url)) {
-                    $html = $html . "<a href='" . esc_url($paypal_url) . "' title='Support with PayPal' target='_blank'>" . wp_kses($paypal_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($paypal_url) . "' title='" . esc_attr__( 'Support with PayPal', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($paypal_button, $allowed_tags) . "</a>";
                 }
 
                 if (! empty($substack_url)) {
-                    $html = $html . "<a href='" . esc_url($substack_url) . "' title='Support with Substack' target='_blank'>" . wp_kses($substack_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($substack_url) . "' title='" . esc_attr__( 'Support with Substack', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($substack_button, $allowed_tags) . "</a>";
                 }
                 if (! empty($tipeee_url)) {
-                    $html = $html . "<a href='" . esc_url($tipeee_url) . "' title='Support with Tipeee' target='_blank'>" . wp_kses($tipeee_button, $allowed_tags) . "</a>";
+                    $html = $html . "<a href='" . esc_url($tipeee_url) . "' title='" . esc_attr__( 'Support with Tipeee', 'toocheke-companion' ) . "' target='_blank'>" . wp_kses($tipeee_button, $allowed_tags) . "</a>";
                 }
                 // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- $html is built from esc_url()'d hrefs and wp_kses()'d icon/image markup above; wp_kses_post() would strip the target="_blank" attribute these share links rely on.
                 echo $html;
@@ -441,13 +441,17 @@ trait Toocheke_Companion_Frontend_Display
                             <!-- Modal body -->
                             <div class="modal-body p-4">
 
-                                <h3 class="text-center">Verify Your Age</h3>
+                                <h3 class="text-center"><?php esc_html_e( 'Verify Your Age', 'toocheke-companion' ); ?></h3>
                                 <hr />
-                                <p class="text-center">You must be <b class="text-danger">18 years</b> or older to continue
-                                    browsing this website. Are you at least 18 years old?</p>
+                                <p class="text-center"><?php
+                                    printf(
+                                        /* translators: %s: "18 years" in bold */
+                                        wp_kses_post( __( 'You must be %s or older to continue browsing this website. Are you at least 18 years old?', 'toocheke-companion' ) ),
+                                        '<b class="text-danger">' . esc_html__( '18 years', 'toocheke-companion' ) . '</b>'
+                                    ); ?></p>
                                 <p class="text-center">
-                                    <button id="btn-18-yes" type="button" class="btn btn-success">Yes</button>
-                                    <button id="btn-18-no" type="button" class="btn btn-secondary">Close</button>
+                                    <button id="btn-18-yes" type="button" class="btn btn-success"><?php esc_html_e( 'Yes', 'toocheke-companion' ); ?></button>
+                                    <button id="btn-18-no" type="button" class="btn btn-secondary"><?php esc_html_e( 'Close', 'toocheke-companion' ); ?></button>
                                 </p>
 
                             </div>

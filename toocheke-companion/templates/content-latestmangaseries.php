@@ -129,7 +129,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 
                      <!--start content-->
-                                          <nav aria-label="breadcrumb">
+                                          <nav aria-label="<?php esc_attr_e( 'breadcrumb', 'toocheke-companion' ); ?>">
   <ol class="manga-breadcrumb breadcrumb">
     <li class="breadcrumb-item active" aria-current="page"><?php echo esc_html(get_the_title()); ?></li>
   </ol>

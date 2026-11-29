@@ -208,7 +208,7 @@ while ($single_manga_volume_query->have_posts()): $single_manga_volume_query->th
 ?>
 
 <!--start content-->
-<nav aria-label="breadcrumb">
+<nav aria-label="<?php esc_attr_e( 'breadcrumb', 'toocheke-companion' ); ?>">
     <ol class="manga-breadcrumb breadcrumb">
         <?php if ($manga_series_title && $manga_series_link): ?>
             <li class="breadcrumb-item">

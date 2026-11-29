@@ -44,5 +44,5 @@ if (! isset($query) || ! $query instanceof WP_Query) {
      <hr class="toocheke-hr manga-hr" />
     <?php wp_reset_postdata(); ?>
 <?php else: ?>
-    <p class="font-weight-bold">No <?php echo esc_html($nothing_found_text); ?> found.</p>
+    <p class="font-weight-bold"><?php /* translators: %s: section name */ printf( esc_html__( 'No %s found.', 'toocheke-companion' ), esc_html( $nothing_found_text ) ); ?></p>
 <?php endif; ?>

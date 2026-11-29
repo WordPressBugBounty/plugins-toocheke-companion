@@ -49,7 +49,7 @@ $button = $display_default ? '<i class="fas fa-lg fa-random"></i>' : '<img class
     <?php echo wp_kses(toocheke_universal_adjacent_comic_link(get_the_ID(), $collection_id, 'previous', $display_default, $series_id), $allowed_tags); ?>
     <a style="<?php echo esc_attr($collection_id == 0 && $display_random_button ? "" : "display:none") ?>"
         href="<?php echo esc_url($random_url); ?>"
-        title="Random Comic"><?php echo wp_kses($button, $allowed_tags) ?></a>
+        title="<?php esc_attr_e( 'Random Comic', 'toocheke-companion' ); ?>"><?php echo wp_kses($button, $allowed_tags) ?></a>
     <?php echo wp_kses(toocheke_universal_adjacent_comic_link(get_the_ID(), $collection_id, 'next', $display_default, $series_id), $allowed_tags); ?>
     <?php echo wp_kses(toocheke_universal_get_comic_link('DESC', 'forward', $collection_id, $display_default, 'latest', $series_id), $allowed_tags); ?>
     <?php if(!$display_minimal_comic_nav_above_comic ):?>

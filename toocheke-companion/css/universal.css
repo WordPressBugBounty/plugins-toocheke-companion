@@ -280,6 +280,9 @@ Universal theme styles
 	text-decoration: none;
 	font-size: 30px;
 }
+.single-comic-navigation i {
+	--fa-width: auto;
+}
 
 .single-comic-navigation a:hover,
 .single-comic-navigation a:focus,

@@ -47,7 +47,7 @@ if ($display_chapters_navigation && $display_navigation):
         class="float-left <?php echo empty($previous_chapter) ? 'd-none' : ''; ?>">
         <?php if ($display_default ): ?>
         <i class="fa fa-chevron-circle-left fa-lg"></i><?php else: ?>
-        <img class="comic-image-nav" src="<?php echo esc_attr(get_option('toocheke-previous-chapter-button')) ?>" /><?php endif;?></a><span class="chapters-nav-label float-left <?php echo $display_default ? '' : 'd-none'; ?>">CHAPTERS</span>
+        <img class="comic-image-nav" src="<?php echo esc_attr(get_option('toocheke-previous-chapter-button')) ?>" /><?php endif;?></a><span class="chapters-nav-label float-left <?php echo $display_default ? '' : 'd-none'; ?>"><?php esc_html_e( 'CHAPTERS', 'toocheke-companion' ); ?></span>
     <a href="<?php echo esc_url($next_chapter) ?>"
         class="float-left <?php echo empty($next_chapter) ? 'd-none' : ''; ?>">
         <?php if ($display_default): ?>

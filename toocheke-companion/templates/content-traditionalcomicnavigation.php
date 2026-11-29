@@ -67,7 +67,7 @@ if ($always_show || 'DESC' === $comic_order) {
 
     <a style="<?php echo esc_attr($display_random_button ? "" : "display:none") ?>"
         href="<?php echo esc_url($random_url); ?>"
-        title="Random Comic"><?php echo wp_kses($button, $allowed_tags) ?></i></a>
+        title="<?php esc_attr_e( 'Random Comic', 'toocheke-companion' ); ?>"><?php echo wp_kses($button, $allowed_tags) ?></i></a>
     <?php
                 
 if ($always_show || 'ASC' === $comic_order) {

@@ -3,21 +3,25 @@ jQuery(document).ready(function ($) {
     // check native support
     jQuery('#support').text(jQuery.fullscreen.isNativelySupported() ? 'supports' : 'doesn\'t support');
 
-    // open in fullscreen
-    jQuery("#btn-fullscreen").click(function () {
-        jQuery('main').fullscreen();
+    const $fsButton = jQuery('#btn-fullscreen');
+    const fsIconHtml = $fsButton.find('svg').prop('outerHTML');
+    const fsLabelText = $fsButton.find('.icon-text').text();
+    const fsExitLabel = $fsButton.attr('data-exit-label') || 'Exit';
+    const fsExitIconHtml = '<svg id="fullsreen-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="70" height="70" class="fullscreen-icon right"><path class="full-screen-path" d="M224 224 96 224 96 192 192 192 192 96 224 96ZM288 96 320 96 320 192 416 192 416 224 288 224ZM224 416 192 416 192 320 96 320 96 288 224 288ZM288 288 416 288 416 320 320 320 320 416 288 416ZM10.73 -10.73 223.73 202.27 202.27 223.73 -10.73 10.73ZM522.73 10.73 309.73 223.73 288.27 202.27 501.27 -10.73ZM-10.73 501.27 202.27 288.27 223.73 309.73 10.73 522.73ZM501.27 522.73 288.27 309.73 309.73 288.27 522.73 501.27Z"></path></svg>';
+
+    $fsButton.on('click', function () {
+        if (jQuery.fullscreen.isFullScreen()) {
+            jQuery.fullscreen.exit();
+        } else {
+            jQuery('main').fullscreen();
+        }
         return false;
     });
 
-    // fullscreen event
     jQuery(document).on('fscreenchange', function () {
-        if (jQuery.fullscreen.isFullScreen()) {
-            jQuery('main .requestfullscreen').hide();
-            jQuery('main .exitfullscreen').show();
-        } else {
-            jQuery('main .requestfullscreen').show();
-            jQuery('main .exitfullscreen').hide();
-        }
+        const isFull = jQuery.fullscreen.isFullScreen();
+        $fsButton.find('svg').replaceWith(isFull ? fsExitIconHtml : fsIconHtml);
+        $fsButton.find('.icon-text').text(isFull ? fsExitLabel : fsLabelText);
     });
 
     const swiperEl = document.getElementById('manga-swiper');
@@ -193,8 +197,34 @@ jQuery(document).ready(function ($) {
         }
     }
 
+    const PAGE_MODE_KEY = 'toochekeMangaPageMode';
+
+    function getSavedPageMode() {
+        try {
+            return window.localStorage.getItem(PAGE_MODE_KEY);
+        } catch (e) {
+            return null;
+        }
+    }
+
+    function savePageMode(mode) {
+        try {
+            window.localStorage.setItem(PAGE_MODE_KEY, mode);
+        } catch (e) {
+            return;
+        }
+    }
+
+    const savedPageMode = getSavedPageMode();
+    if (savedPageMode === 'one') {
+        jQuery('.manga-reader-container').removeClass('two-pages');
+    } else if (savedPageMode === 'two' && !isMobile()) {
+        jQuery('.manga-reader-container').addClass('two-pages');
+    }
+
     // One page / two page toggle buttons
     jQuery("#btn-one-page").on("click", function () {
+        savePageMode('one');
         jQuery('.manga-reader-container').removeClass('two-pages');
         if (swiperEl.swiper) {
             swiperEl.swiper.params.slidesPerView = 1;
@@ -207,6 +237,7 @@ jQuery(document).ready(function ($) {
         if (isMobile()) {
             return; // two-page mode not applicable on mobile
         }
+        savePageMode('two');
         jQuery('.manga-reader-container').addClass('two-pages');
         if (swiperEl.swiper) {
             swiperEl.swiper.params.slidesPerView = desktopSlides;

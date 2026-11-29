@@ -161,7 +161,7 @@ if ($manga_series_id) {
 ?>
 
                      <!--start content-->
-                           <nav aria-label="breadcrumb">
+                           <nav aria-label="<?php esc_attr_e( 'breadcrumb', 'toocheke-companion' ); ?>">
   <ol class="manga-breadcrumb breadcrumb">
     <?php if($manga_series_title && $manga_series_link ):?>
       <li class="breadcrumb-item"><a href="<?php echo esc_url($manga_series_link); ?>" title="<?php echo esc_attr($manga_series_title); ?>"><?php echo esc_html($manga_series_title); ?></a></li>

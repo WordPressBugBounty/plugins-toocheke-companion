@@ -125,7 +125,7 @@ trait Toocheke_Companion_Metaboxes
                 /* Get the posted data and sanitize it for use as an HTML class. */
                 if (isset($_POST['comic-title-2nd-language-display'])) {
                     $data = sanitize_text_field(wp_unslash($_POST['comic-title-2nd-language-display']));
-                    update_post_meta($post_id, 'comic-title-2nd-language-display', $data);
+                    update_post_meta($post_id, 'comic-title-2nd-language-display', wp_slash($data));
                 }
             }
 
@@ -183,8 +183,8 @@ trait Toocheke_Companion_Metaboxes
                     }
                 }
                 if (isset($_POST['desktop_comic_editor'])) {
-                    $data = wp_kses_post($_POST['desktop_comic_editor']);
-                    update_post_meta($post_id, 'desktop_comic_editor', $data);
+                    $data = wp_kses_post(wp_unslash($_POST['desktop_comic_editor']));
+                    update_post_meta($post_id, 'desktop_comic_editor', wp_slash($data));
                 }
             }
 
@@ -242,8 +242,8 @@ trait Toocheke_Companion_Metaboxes
     }
     
     if (isset($_POST['comic_blog_post_editor'])) {
-        $data = $this->toocheke_sanitize_rich_text_with_embeds($_POST['comic_blog_post_editor']);
-        update_post_meta($post_id, 'comic_blog_post_editor', $data);
+        $data = $this->toocheke_sanitize_rich_text_with_embeds(wp_unslash($_POST['comic_blog_post_editor']));
+        update_post_meta($post_id, 'comic_blog_post_editor', wp_slash($data));
     }
 }
 
@@ -301,8 +301,8 @@ trait Toocheke_Companion_Metaboxes
                     }
                 }
                 if (isset($_POST['mobile_comic_2nd_language_editor'])) {
-                    $data = wp_kses_post($_POST['mobile_comic_2nd_language_editor']);
-                    update_post_meta($post_id, 'mobile_comic_2nd_language_editor', $data);
+                    $data = wp_kses_post(wp_unslash($_POST['mobile_comic_2nd_language_editor']));
+                    update_post_meta($post_id, 'mobile_comic_2nd_language_editor', wp_slash($data));
                 }
             }
 
@@ -360,8 +360,8 @@ trait Toocheke_Companion_Metaboxes
     }
     
     if (isset($_POST['comic_2nd_language_blog_post_editor'])) {
-        $data = $this->toocheke_sanitize_rich_text_with_embeds($_POST['comic_2nd_language_blog_post_editor']);
-        update_post_meta($post_id, 'comic_2nd_language_blog_post_editor', $data);
+        $data = $this->toocheke_sanitize_rich_text_with_embeds(wp_unslash($_POST['comic_2nd_language_blog_post_editor']));
+        update_post_meta($post_id, 'comic_2nd_language_blog_post_editor', wp_slash($data));
     }
 }
 
@@ -419,8 +419,8 @@ trait Toocheke_Companion_Metaboxes
                     }
                 }
                 if (isset($_POST['desktop_comic_2nd_language_editor'])) {
-                    $data = wp_kses_post($_POST['desktop_comic_2nd_language_editor']);
-                    update_post_meta($post_id, 'desktop_comic_2nd_language_editor', $data);
+                    $data = wp_kses_post(wp_unslash($_POST['desktop_comic_2nd_language_editor']));
+                    update_post_meta($post_id, 'desktop_comic_2nd_language_editor', wp_slash($data));
                 }
             }
 
@@ -528,7 +528,7 @@ trait Toocheke_Companion_Metaboxes
                 /* Get the posted data and sanitize it for use as an HTML class. */
                 if (isset($_POST['comic-hovertext'])) {
                     $data = sanitize_text_field(wp_unslash($_POST['comic-hovertext']));
-                    update_post_meta($post_id, 'comic-hovertext', $data);
+                    update_post_meta($post_id, 'comic-hovertext', wp_slash($data));
                 }
             }
 
@@ -590,7 +590,7 @@ trait Toocheke_Companion_Metaboxes
                 /* Get the posted data and sanitize it for use as an HTML class. */
                 if (isset($_POST['comic-transcript'])) {
                     $data = wp_kses_post(wp_unslash($_POST['comic-transcript']));
-                    update_post_meta($post_id, 'transcript', $data);
+                    update_post_meta($post_id, 'transcript', wp_slash($data));
                 }
             }
 
@@ -1067,7 +1067,7 @@ trait Toocheke_Companion_Metaboxes
 
                 if (isset($_POST['series_sidebar_content'])) {
                     $data = wp_kses_post(wp_unslash($_POST['series_sidebar_content']));
-                    update_post_meta($post_id, 'series_sidebar_content', $data);
+                    update_post_meta($post_id, 'series_sidebar_content', wp_slash($data));
                 }
             }
 
@@ -1122,7 +1122,7 @@ trait Toocheke_Companion_Metaboxes
 
                 if (isset($_POST['series_before_comic'])) {
                     $data = wp_kses_post(wp_unslash($_POST['series_before_comic']));
-                    update_post_meta($post_id, 'series_before_comic', $data);
+                    update_post_meta($post_id, 'series_before_comic', wp_slash($data));
                 }
             }
 
@@ -1177,7 +1177,7 @@ trait Toocheke_Companion_Metaboxes
 
                 if (isset($_POST['series_after_comic'])) {
                     $data = wp_kses_post(wp_unslash($_POST['series_after_comic']));
-                    update_post_meta($post_id, 'series_after_comic', $data);
+                    update_post_meta($post_id, 'series_after_comic', wp_slash($data));
                 }
             }
 

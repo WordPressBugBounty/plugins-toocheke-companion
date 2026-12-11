@@ -4,7 +4,7 @@ Contributors: toocheke
 Tags: webcomic, comic, webtoon, manga
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 2.43
+Stable tag: 2.44
 Text Domain: toocheke-companion
 Donate link: https://www.patreon.com/toocheke
 License: GPLv3 or later
@@ -161,6 +161,9 @@ Visit [https://leetoo.net/contact/](https://leetoo.net/contact/) for assistance.
 
 
 == Changelog ==
+
+= 2.44 =
+* FIX: Comic and series editor fields no longer corrupt HTML quotes on save (WordPress 7.2).
 
 = 2.43 =
 * NEW: Manga reader remembers your one-page or two-page choice.

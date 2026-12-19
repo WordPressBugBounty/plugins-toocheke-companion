@@ -4,7 +4,7 @@ Contributors: toocheke
 Tags: webcomic, comic, webtoon, manga
 Requires at least: 5.3
 Tested up to: 7.2
-Stable tag: 2.44
+Stable tag: 2.45
 Text Domain: toocheke-companion
 Donate link: https://www.patreon.com/toocheke
 License: GPLv3 or later
@@ -161,6 +161,9 @@ Visit [https://leetoo.net/contact/](https://leetoo.net/contact/) for assistance.
 
 
 == Changelog ==
+
+= 2.45 =
+* NEW: Option to use the series slug in comic URLs (e.g. /series-slug/comic-slug) under Options > Navigation > Permalinks.
 
 = 2.44 =
 * FIX: Comic and series editor fields no longer corrupt HTML quotes on save (WordPress 7.2).

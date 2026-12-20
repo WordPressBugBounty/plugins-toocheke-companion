@@ -1,0 +1,44 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "toocheke-companion/tag-archive-block",
+    "title": "Toocheke Tag Archive",
+    "category": "toocheke-companion",
+    "icon": "tag",
+    "description": "Displays comics with a tag.",
+    "keywords": [
+        "toocheke",
+        "comic",
+        "webcomic",
+        "manga"
+    ],
+    "textdomain": "toocheke-companion",
+    "attributes": {
+        "term": {
+            "type": "string",
+            "control": "term:comic_tags",
+            "toochekeRequired": true
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "color": {
+            "text": true,
+            "background": true,
+            "link": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true
+        }
+    }
+}

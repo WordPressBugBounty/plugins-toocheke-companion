@@ -409,7 +409,7 @@ while ($single_manga_volume_query->have_posts()): $single_manga_volume_query->th
                                 <?php if (has_post_thumbnail()): ?>
                                     <?php the_post_thumbnail('full'); ?>
                                 <?php else: ?>
-                                    <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/no-image.png')); ?>"
+                                    <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/no-image.svg')); ?>"
                                          alt="<?php the_title_attribute(); ?>" />
                                 <?php endif; ?>
                             </div>

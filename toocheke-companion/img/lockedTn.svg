@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="600" viewBox="0 0 600 600" role="img" aria-label="Locked">
+  <clipPath id="r"><rect width="600" height="600"/></clipPath>
+  <g clip-path="url(#r)">
+    <rect width="600" height="600" fill="#17302d"/>
+    <g fill="#10ae98" opacity=".22">
+      <path d="M0 0h350l-60 230H0Z"/><path d="M374 0h226v270l-286-30Z"/>
+      <path d="M0 254l284 4-70 342H0Z"/><path d="m308 264 292 30v306H238Z"/>
+    </g>
+  </g>
+  <g transform="translate(0 -26)">
+      <path d="M232 288v-58a68 68 0 0 1 136 0v58" fill="none" stroke="#fff" stroke-width="34"/>
+      <rect x="180" y="274" width="240" height="184" rx="34" fill="#fff"/>
+      <path d="M300 326a30 30 0 0 1 15 56v30a15 15 0 0 1-30 0v-30a30 30 0 0 1 15-56Z" fill="#17302d"/>
+    </g>
+</svg>

@@ -118,7 +118,7 @@ if ($chapters) {
             printf(wp_kses_data('%1$s'), '<img src="' . esc_url($term_img) . '" /><br/>');
         } else {
             ?>
-            <img src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/default-thumbnail-image.png')); ?>" />
+            <img src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/no-image.svg')); ?>" />
             <?php
         }
         echo wp_kses_data($chapter->name);

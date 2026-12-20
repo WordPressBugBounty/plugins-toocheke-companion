@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100" height="127" viewBox="0 0 100 127" role="img" aria-label="Locked">
+  <g transform="translate(0 4)">
+    <path d="M25 56V38a25 25 0 0 1 50 0v18" fill="none" stroke="#17302d" stroke-width="8"/>
+    <rect x="10" y="52" width="80" height="66" rx="12" fill="#17302d"/>
+    <path d="M50 74a11 11 0 0 1 5.5 20.5V105a5.5 5.5 0 0 1-11 0V94.5A11 11 0 0 1 50 74Z" fill="#fff"/>
+  </g>
+</svg>

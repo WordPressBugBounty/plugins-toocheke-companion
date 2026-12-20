@@ -597,80 +597,80 @@ trait Toocheke_Companion_Settings_Page
                         }
 
                         if (! get_option('toocheke-first-button')) {
-                            add_option('toocheke-first-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-first-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-previous-button')) {
-                            add_option('toocheke-previous-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-previous-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-random-button')) {
-                            add_option('toocheke-random-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-random-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-next-button')) {
-                            add_option('toocheke-next-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-next-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-latest-button')) {
-                            add_option('toocheke-latest-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-latest-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-facebook-button')) {
-                            add_option('toocheke-facebook-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-facebook-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-twitter-button')) {
-                            add_option('toocheke-twitter-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-twitter-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-tumblr-button')) {
-                            add_option('toocheke-tumblr-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-tumblr-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-reddit-button')) {
-                            add_option('toocheke-reddit-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-reddit-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-threads-button')) {
-                            add_option('toocheke-threads-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-threads-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-bluesky-button')) {
-                            add_option('toocheke-bluesky-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-bluesky-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-copy-button')) {
-                            add_option('toocheke-copy-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-copy-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
 
                         if (! get_option('toocheke-buymeacoffee-button')) {
-                            add_option('toocheke-buymeacoffee-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-buymeacoffee-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-gumroad-button')) {
-                            add_option('toocheke-gumroad-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-gumroad-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-indiegogo-button')) {
-                            add_option('toocheke-indiegogo-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-indiegogo-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-kickstarter-button')) {
-                            add_option('toocheke-kickstarter-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-kickstarter-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-kofi-button')) {
-                            add_option('toocheke-kofi-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-kofi-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-liberapay-button')) {
-                            add_option('toocheke-liberapay-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-liberapay-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-patreon-button')) {
-                            add_option('toocheke-patreon-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-patreon-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-paypal-button')) {
-                            add_option('toocheke-paypal-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-paypal-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-substack-button')) {
-                            add_option('toocheke-substack-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-substack-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if (! get_option('toocheke-tipeee-button')) {
-                            add_option('toocheke-tipeee-button', plugins_url('toocheke-companion' . '/img/no-image.png'));
+                            add_option('toocheke-tipeee-button', plugins_url('toocheke-companion' . '/img/no-image.svg'));
                         }
                         if ('comic_navigation' === $active_subsection) {
                         //Option for determining whether to display infinite scroll of comics on the home page.
@@ -1663,7 +1663,7 @@ trait Toocheke_Companion_Settings_Page
     ?>
         <div id="<?php echo esc_attr($div_id); ?>_button_preview">
             <img id="<?php echo esc_attr($slug); ?>-image" style="max-height:35px"
-                src="<?php echo esc_url((! empty($button_value) ? $button_value : plugins_url('toocheke-companion' . '/img/no-image.png'))); ?>" />
+                src="<?php echo esc_url((! empty($button_value) ? $button_value : plugins_url('toocheke-companion' . '/img/no-image.svg'))); ?>" />
         </div>
     <?php
             }

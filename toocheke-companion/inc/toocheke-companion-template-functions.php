@@ -3,6 +3,24 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit; // Exit if accessed directly.
 }
 /**
+ * Comic permalink with ?sid= added when the comic belongs to a series.
+ */
+if (! function_exists('toocheke_get_comic_permalink')):
+    function toocheke_get_comic_permalink($post = null, $fallback_series_id = 0)
+{
+        $post = get_post($post);
+        if (! $post) {
+            return '';
+        }
+        $url = get_permalink($post);
+        if ('comic' !== $post->post_type) {
+            return $url;
+        }
+        $series_id = (int) $post->post_parent ? (int) $post->post_parent : absint($fallback_series_id);
+        return $series_id > 0 ? add_query_arg('sid', $series_id, $url) : $url;
+    }
+endif;
+/**
  * Filter contents of single comic post
  *
  *
@@ -840,4 +858,4 @@ function toocheke_universal_catch_that_image_alt($comic)
 
         endif;
         return [$permalink, $next_title];
-    }
+    }

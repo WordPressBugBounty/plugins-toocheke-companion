@@ -31,13 +31,13 @@ while (have_posts()): the_post();
 echo '<span class="comic-thumbnail-wrapper">';
 if (get_the_post_thumbnail(get_the_ID()) != '') {
 
-    toocheke_companion_comic_link_open(get_permalink(get_the_ID()), null);
+    toocheke_companion_comic_link_open(toocheke_get_comic_permalink(), null);
     echo get_the_post_thumbnail(get_the_ID(), 'thumbnail');
     toocheke_companion_comic_link_close();
 
 } else {
 
-    toocheke_companion_comic_link_open(get_permalink(get_the_ID()), null);
+    toocheke_companion_comic_link_open(toocheke_get_comic_permalink(), null);
     echo '<img src="';
     echo esc_attr(toocheke_universal_catch_that_image_alt(get_post()));
     echo '" alt="" />';
@@ -46,7 +46,7 @@ if (get_the_post_thumbnail(get_the_ID()) != '') {
 }
 echo '<br/>';
 echo '<span class="posted-on">Posted on ';
- toocheke_companion_comic_link_open(get_permalink(get_the_ID()), null);
+ toocheke_companion_comic_link_open(toocheke_get_comic_permalink(), null);
  echo wp_kses_data(get_the_date('F j, Y'));
  toocheke_companion_comic_link_close();
  echo '</span>';

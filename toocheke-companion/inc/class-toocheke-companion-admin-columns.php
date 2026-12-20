@@ -239,10 +239,10 @@ trait Toocheke_Companion_Admin_Columns
                     if ($post_thumbnail_img_src) {
                         echo '<img src="' . esc_url($post_thumbnail_img_src) . '" class="series-thumbnail" />';
                     } else {
-                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-thumbnail" />';
+                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-thumbnail" />';
                     }
                 } else {
-                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-thumbnail" />';
+                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-thumbnail" />';
                 }
                 break;
             case 'series_hero':
@@ -254,10 +254,10 @@ trait Toocheke_Companion_Admin_Columns
                     if ($post_hero_img_src) {
                         echo '<img src="' . esc_url($post_hero_img_src) . '" class="series-hero" />';
                     } else {
-                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-hero" />';
+                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-hero" />';
                     }
                 } else {
-                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-hero" />';
+                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-hero" />';
                 }
                 break;
             case 'series_mobile_hero':
@@ -269,10 +269,10 @@ trait Toocheke_Companion_Admin_Columns
                     if ($post_hero_img_src) {
                         echo '<img src="' . esc_url($post_hero_img_src) . '" class="series-hero" />';
                     } else {
-                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-hero" />';
+                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-hero" />';
                     }
                 } else {
-                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-hero" />';
+                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-hero" />';
                 }
                 break;
             case 'series_bg_img':
@@ -284,10 +284,10 @@ trait Toocheke_Companion_Admin_Columns
                     if ($post_bg_img_src) {
                         echo '<img src="' . esc_url($post_bg_img_src) . '" class="series-bg" />';
                     } else {
-                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-bg" />';
+                        echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-bg" />';
                     }
                 } else {
-                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.png')) . '" class="series-bg" />';
+                    echo '<img src="' . esc_url(plugins_url('toocheke-companion' . '/img/no-image.svg')) . '" class="series-bg" />';
                 }
                 break;
             case 'series_bg_color':

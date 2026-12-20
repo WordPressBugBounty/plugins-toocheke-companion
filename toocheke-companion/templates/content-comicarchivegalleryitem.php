@@ -11,10 +11,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 $series_id = get_query_var('series_id');
 $col_id = get_query_var('col_id');
-$comic_url = get_permalink();
-if ($series_id) {
-    $comic_url = add_query_arg('sid', $series_id, $comic_url);
-}
+$comic_url = toocheke_get_comic_permalink(get_post(), $series_id);
 if ($col_id) {
     $comic_url = add_query_arg('col', $col_id, $comic_url);
 }

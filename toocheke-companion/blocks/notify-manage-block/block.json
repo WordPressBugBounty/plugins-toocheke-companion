@@ -1,0 +1,37 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "toocheke-companion/notify-manage-block",
+    "title": "Toocheke Notify Manage",
+    "category": "toocheke-companion",
+    "icon": "admin-settings",
+    "description": "Page where subscribers manage their preferences.",
+    "keywords": [
+        "toocheke",
+        "comic",
+        "webcomic",
+        "manga"
+    ],
+    "textdomain": "toocheke-companion",
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "color": {
+            "text": true,
+            "background": true,
+            "link": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true
+        }
+    }
+}

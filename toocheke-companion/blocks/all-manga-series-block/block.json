@@ -1,0 +1,42 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "toocheke-companion/all-manga-series-block",
+    "title": "Toocheke All Manga Series",
+    "category": "toocheke-companion",
+    "icon": "book-alt",
+    "description": "Displays all manga series with publisher and genre filters.",
+    "keywords": [
+        "toocheke",
+        "comic",
+        "webcomic",
+        "manga"
+    ],
+    "textdomain": "toocheke-companion",
+    "attributes": {
+        "title": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "color": {
+            "text": true,
+            "background": true,
+            "link": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true
+        }
+    }
+}

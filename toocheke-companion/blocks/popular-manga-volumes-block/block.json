@@ -1,0 +1,42 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "toocheke-companion/popular-manga-volumes-block",
+    "title": "Toocheke Popular Manga Volumes",
+    "category": "toocheke-companion",
+    "icon": "star-filled",
+    "description": "Displays the most liked manga volumes.",
+    "keywords": [
+        "toocheke",
+        "comic",
+        "webcomic",
+        "manga"
+    ],
+    "textdomain": "toocheke-companion",
+    "attributes": {
+        "title": {
+            "type": "string"
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "color": {
+            "text": true,
+            "background": true,
+            "link": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true
+        }
+    }
+}

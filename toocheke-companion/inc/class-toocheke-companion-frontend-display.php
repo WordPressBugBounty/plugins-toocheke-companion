@@ -1186,9 +1186,9 @@ trait Toocheke_Companion_Frontend_Display
                 $post_thumbnail_id = get_post_thumbnail_id($post_id);
                 if ($post_thumbnail_id) {
                     $img = wp_get_attachment_image_src($post_thumbnail_id, 'featured_preview');
-                    $src = $img ? $img[0] : plugins_url('toocheke-companion/img/no-image.png');
+                    $src = $img ? $img[0] : plugins_url('toocheke-companion/img/no-image.svg');
                 } else {
-                    $src = plugins_url('toocheke-companion/img/no-image.png');
+                    $src = plugins_url('toocheke-companion/img/no-image.svg');
                 }
                 echo '<img src="' . esc_url($src) . '" class="comic-thumbnail" />';
             }

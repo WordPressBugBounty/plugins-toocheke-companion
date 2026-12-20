@@ -53,7 +53,7 @@ foreach ($collections as $collection) {
         echo '<div id="comic-grid">';
         foreach ($collections_posts as $comic) {
             setup_postdata($comic);
-            $comic_url = get_permalink($comic->ID);
+            $comic_url = toocheke_get_comic_permalink($comic);
             if ($collection->term_id && $collection->term_id > 0) {
                 $comic_url = add_query_arg('col', $collection->term_id, $comic_url);
             }

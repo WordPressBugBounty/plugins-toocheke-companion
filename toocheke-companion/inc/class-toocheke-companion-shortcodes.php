@@ -718,7 +718,7 @@ public function toocheke_enqueue_manga_filter_script()
                         'order'          => 'ASC',
                     ]);
                     if (! empty($first_comic)) {
-                        $fallback_url = get_permalink($first_comic[0]);
+                        $fallback_url = toocheke_get_comic_permalink($first_comic[0]);
                     }
                 }
 

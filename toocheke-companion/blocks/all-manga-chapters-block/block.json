@@ -1,0 +1,50 @@
+{
+    "$schema": "https://schemas.wp.org/trunk/block.json",
+    "apiVersion": 3,
+    "name": "toocheke-companion/all-manga-chapters-block",
+    "title": "Toocheke All Manga Chapters",
+    "category": "toocheke-companion",
+    "icon": "media-text",
+    "description": "Displays all manga chapters, optionally from one series or volume.",
+    "keywords": [
+        "toocheke",
+        "comic",
+        "webcomic",
+        "manga"
+    ],
+    "textdomain": "toocheke-companion",
+    "attributes": {
+        "title": {
+            "type": "string"
+        },
+        "sid": {
+            "type": "number",
+            "control": "post:manga_series"
+        },
+        "vid": {
+            "type": "number",
+            "control": "post:manga_volume"
+        }
+    },
+    "supports": {
+        "html": false,
+        "anchor": true,
+        "align": [
+            "wide",
+            "full"
+        ],
+        "color": {
+            "text": true,
+            "background": true,
+            "link": true
+        },
+        "spacing": {
+            "margin": true,
+            "padding": true
+        },
+        "typography": {
+            "fontSize": true,
+            "lineHeight": true
+        }
+    }
+}

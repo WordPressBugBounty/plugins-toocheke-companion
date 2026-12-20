@@ -20,10 +20,7 @@ $col_id = get_query_var('col_id');
 ?>
 <li id="post-<?php esc_attr(the_ID());?>" <?php wp_kses_data((string) post_class()); ?>>
 <?php
-$comic_url = get_permalink($post);
-if ($series_id) {
-    $comic_url = add_query_arg('sid', $series_id, $comic_url);
-}
+$comic_url = toocheke_get_comic_permalink($post, $series_id);
 if ($col_id) {
     $comic_url = add_query_arg('col', $col_id, $comic_url);
 }
@@ -62,7 +59,7 @@ if ($rank) {
 }
 if ($is_locked) {
     ?>
-   <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/lockedTn.png')); ?>" alt="" />
+   <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/lockedTn.svg')); ?>" alt="" />
    <?php
 } elseif (has_post_thumbnail()) {
     $post_thumbnail_id = get_post_thumbnail_id($post->ID);
@@ -81,7 +78,7 @@ if ($post_thumbnail_id) {
 }
 } else {
     ?>
-   <img src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/default-thumbnail-image.png')); ?>" />
+   <img src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/no-image.svg')); ?>" />
    <?php
 }
 ?>

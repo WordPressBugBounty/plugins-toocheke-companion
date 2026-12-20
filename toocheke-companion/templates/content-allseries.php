@@ -34,7 +34,7 @@ if (post_type_exists('series')):
 		                    <?php
     while ($series_query->have_posts()): $series_query->the_post();
         $series_link = get_permalink();
-        $series_thumbnail_url = has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'medium') : esc_attr(plugins_url('toocheke-companion' . '/img/default-thumbnail-image.png'));
+        $series_thumbnail_url = has_post_thumbnail() ? get_the_post_thumbnail_url(null, 'medium') : esc_attr(plugins_url('toocheke-companion' . '/img/no-image.svg'));
         $series_title = get_the_title();
         $series_excerpt = get_the_excerpt();
         $series_id = get_the_ID();

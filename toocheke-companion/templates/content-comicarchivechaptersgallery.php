@@ -57,13 +57,13 @@ foreach ($chapters as $chapter) {
             echo '<span class="comic-thumbnail-wrapper">';
             if (get_the_post_thumbnail($comic->ID) != '') {
 
-                toocheke_companion_comic_link_open(get_permalink($comic->ID), $comic);
+                toocheke_companion_comic_link_open(toocheke_get_comic_permalink($comic), $comic);
                 echo get_the_post_thumbnail($comic->ID, 'thumbnail');
                 toocheke_companion_comic_link_close($comic);
 
             } else {
 
-                toocheke_companion_comic_link_open(get_permalink($comic->ID), $comic);
+                toocheke_companion_comic_link_open(toocheke_get_comic_permalink($comic), $comic);
                 echo '<img src="';
                 echo esc_attr(toocheke_universal_catch_that_image_alt($comic));
                 echo '" alt="" />';
@@ -72,7 +72,7 @@ foreach ($chapters as $chapter) {
             }
             echo '<br/>';
             echo '<span class="posted-on">Posted on ';
- toocheke_companion_comic_link_open(get_permalink($comic->ID), $comic);
+ toocheke_companion_comic_link_open(toocheke_get_comic_permalink($comic), $comic);
  echo wp_kses_data(mysql2date('F j, Y', $comic->post_date));
  toocheke_companion_comic_link_close($comic);
  echo '</span>';

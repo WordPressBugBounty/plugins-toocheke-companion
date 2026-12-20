@@ -58,7 +58,7 @@ if (post_type_exists('comic')):
     ?>
 			  <div class="comic-archive-item">
 	<span class="comic-archive-date"><?php echo get_the_date(); ?></span>
-	<span class="comic-archive-title"><?php toocheke_companion_comic_link_open(get_permalink(), null, get_the_title()); ?><?php echo wp_kses_data(get_the_title()) ?><?php toocheke_companion_comic_link_close(); ?></span>
+	<span class="comic-archive-title"><?php toocheke_companion_comic_link_open(toocheke_get_comic_permalink(), null, get_the_title()); ?><?php echo wp_kses_data(get_the_title()) ?><?php toocheke_companion_comic_link_close(); ?></span>
 	</div>
 
 	          <?php

@@ -1,348 +1,188 @@
 <?php
 /**
- * Register all Toocheke Companion Blocks.
+ * Gutenberg blocks: one server-rendered block per shortcode.
+ *
+ * Block metadata lives in blocks/{slug}/block.json (collected in blocks/blocks-manifest.php).
+ * Each block builds its shortcode from its attributes and renders it, so blocks always match the shortcodes.
  *
  * @package Toocheke_Companion
  */
 
-// Exit if accessed directly.
 if ( ! defined( 'ABSPATH' ) ) {
-    exit;
+	exit;
 }
 
 /**
- * IMPORTANT: You must define the TOOCHEKE_COMPANION_PLUGIN_DIR constant
- * in your main plugin file (e.g., toocheke-companion.php) before including this file.
- * This ensures paths are correctly resolved from the plugin root.
+ * Editor labels, help text and notes. Everything translatable that block.json can't hold.
  *
- * Example in toocheke-companion.php:
- * define( 'TOOCHEKE_COMPANION_PLUGIN_DIR', plugin_dir_path( __FILE__ ) );
+ * @return array
  */
-if ( ! defined( 'TOOCHEKE_COMPANION_PLUGIN_DIR' ) ) {
-    // Fallback or error if the constant is not defined.
-    // Ideally, this file is only included after the constant is set in the main plugin file.
-    return;
+function toocheke_companion_block_strings() {
+	return array(
+		'fields' => array(
+			'post:series'       => array( __( 'Series', 'toocheke-companion' ), __( 'Leave empty to include every series.', 'toocheke-companion' ) ),
+			'post:manga_series' => array( __( 'Manga series', 'toocheke-companion' ), __( 'Leave empty to include every manga series.', 'toocheke-companion' ) ),
+			'post:manga_volume' => array( __( 'Manga volume', 'toocheke-companion' ), __( 'Leave empty to include every volume.', 'toocheke-companion' ) ),
+			'limit'             => array( __( 'Limit', 'toocheke-companion' ), __( 'Maximum number of comics to display.', 'toocheke-companion' ) ),
+			'title'             => array( __( 'Title', 'toocheke-companion' ), __( 'Overrides the default section title.', 'toocheke-companion' ) ),
+			'term'              => array( __( 'Term', 'toocheke-companion' ), '' ),
+			'buttonClass'       => array( __( 'Button CSS class', 'toocheke-companion' ), '' ),
+			'comicsOrder'       => array( __( 'Comics order', 'toocheke-companion' ), '', array( __( 'Default', 'toocheke-companion' ), __( 'Ascending', 'toocheke-companion' ), __( 'Descending', 'toocheke-companion' ) ) ),
+			'linkTo'            => array( __( 'Link to', 'toocheke-companion' ), '', array( __( 'Comic', 'toocheke-companion' ), __( 'Series', 'toocheke-companion' ) ) ),
+		),
+		'notes'  => array(
+			'all-manga-series-block' => __( 'The list is filled in by JavaScript, so it appears on the live page.', 'toocheke-companion' ),
+			'notify'                 => __( 'Needs the Toocheke Premium theme.', 'toocheke-companion' ),
+		),
+	);
 }
 
-
 /**
- * Enqueue block editor assets for Toocheke Companion blocks.
- */
-function toocheke_companion_blocks_editor_assets() {
-    // Enqueue the JavaScript file for the blocks.
-    wp_enqueue_script(
-        'toocheke-companion-blocks-editor-script',
-        plugins_url( 'build/index.js', TOOCHEKE_COMPANION_PLUGIN_DIR . 'toocheke-companion.php' ), // Use directory constant with main plugin file for URL
-        array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-i18n', 'wp-components', 'wp-data' ), // Added 'wp-data' explicitly
-        filemtime( TOOCHEKE_COMPANION_PLUGIN_DIR . 'build/index.js' ), // Use directory constant for file path
-        true
-    );
-
-    // Enqueue the editor-specific stylesheet.
-    wp_enqueue_style(
-        'toocheke-companion-blocks-editor-style',
-        plugins_url( 'build/index.css', TOOCHEKE_COMPANION_PLUGIN_DIR . 'toocheke-companion.php' ), // Corrected typo here
-        array( 'wp-block-editor' ),
-        filemtime( TOOCHEKE_COMPANION_PLUGIN_DIR . 'build/index.css' ) // Corrected typo here
-    );
-}
-add_action( 'enqueue_block_editor_assets', 'toocheke_companion_blocks_editor_assets' );
-
-/**
- * Helper function to register a single Toocheke Companion Block.
+ * Block metadata from blocks-manifest.php, keyed by slug. Only the attributes declared in block.json
+ * are ours; WordPress adds others (align, className, style...) for block supports.
  *
- * This function is now simplified as the render_callback will be an anonymous function
- * directly containing the logic to call the class method.
- *
- * @param string   $block_name The unique name for the block (e.g., 'all-series-block').
- * @param callable $render_callback The PHP callable to render the block.
- * @param array    $attributes An associative array of block attributes.
+ * @return array
  */
-function toocheke_companion_register_block( $block_name, $render_callback, $attributes = array() ) {
-    register_block_type( 'toocheke-companion/' . $block_name, array(
-        'editor_script'   => 'toocheke-companion-blocks-editor-script',
-        'editor_style'    => 'toocheke-companion-blocks-editor-style',
-        'render_callback' => $render_callback,
-        'attributes'      => $attributes,
-    ) );
+function toocheke_companion_manifest() {
+	static $manifest = null;
+	if ( null === $manifest ) {
+		$manifest = require TOOCHEKE_COMPANION_PLUGIN_DIR . 'blocks/blocks-manifest.php';
+	}
+	return $manifest;
 }
 
 /**
- * Register all Toocheke Companion Blocks.
+ * Builds the editor config (fields, labels, notes) for every registered block.
+ *
+ * @return array
  */
-function toocheke_companion_register_all_blocks() {
-    // We remove the 'global' declaration here and move it into individual render callbacks
-    // to ensure the instance is fetched at render time, not registration time.
-
-    // 1. Toocheke All Series Block
-    toocheke_companion_register_block(
-        'all-series-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features; // Access global instance at render time
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for All Series block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'comics_order' => isset( $attributes['comicsOrder'] ) ? $attributes['comicsOrder'] : null,
-                'link_to'      => isset( $attributes['linkTo'] ) ? $attributes['linkTo'] : 'comic',
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_all_series_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_all_series_shortcode( $atts ) : '<p>Error: Toocheke All Series shortcode method not found.</p>';
-        },
-        array(
-            'comicsOrder' => array( 'type' => 'string', 'default' => '' ),
-            'linkTo'      => array( 'type' => 'string', 'default' => 'comic' ),
-        )
-    );
-
-    // 2. Toocheke All Chapters Block
-    toocheke_companion_register_block(
-        'all-chapters-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for All Chapters block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid' => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_all_chapters_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_all_chapters_shortcode( $atts ) : '<p>Error: Toocheke All Chapters shortcode method not found.</p>';
-        },
-        array(
-            'sid' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 3. Toocheke Latest Chapters Block
-    toocheke_companion_register_block(
-        'latest-chapters-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Latest Chapters block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid' => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_latest_chapters_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_latest_chapters_shortcode( $atts ) : '<p>Error: Toocheke Latest Chapters shortcode method not found.</p>';
-        },
-        array(
-            'sid' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 4. Toocheke First Comic Block
-    toocheke_companion_register_block(
-        'first-comic-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for First Comic block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid' => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_first_comic_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_first_comic_shortcode( $atts ) : '<p>Error: Toocheke First Comic shortcode method not found.</p>';
-        },
-        array(
-            'sid' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 5. Toocheke Latest Comic Block
-    toocheke_companion_register_block(
-        'latest-comic-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Latest Comic block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid' => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_latest_comic_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_latest_comic_shortcode( $atts ) : '<p>Error: Toocheke Latest Comic shortcode method not found.</p>';
-        },
-        array(
-            'sid' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 6. Toocheke Latest Comics Block
-    toocheke_companion_register_block(
-        'latest-comics-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Latest Comics block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid'   => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-                'limit' => isset( $attributes['limit'] ) ? (int) $attributes['limit'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_latest_comics_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_latest_comics_shortcode( $atts ) : '<p>Error: Toocheke Latest Comics shortcode method not found.</p>';
-        },
-        array(
-            'sid'   => array( 'type' => 'number', 'default' => null ),
-            'limit' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 7. Toocheke Top Ten Comics Block
-    toocheke_companion_register_block(
-        'top-ten-comics-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Top Ten Comics block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_top_ten_comics_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_top_ten_comics_shortcode( $attributes ) : '<p>Error: Toocheke Top Ten Comics shortcode method not found.</p>';
-        }
-    );
-
-    // 8. Toocheke Scheduled Comics Block
-    toocheke_companion_register_block(
-        'scheduled-comics-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Scheduled Comics block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_scheduled_comics_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_scheduled_comics_shortcode( $attributes ) : '<p>Error: Toocheke Scheduled Comics shortcode method not found.</p>';
-        }
-    );
-
-    // 9. Toocheke Comic Archive Block
-    toocheke_companion_register_block(
-        'comic-archive-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Comic Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'sid' => isset( $attributes['sid'] ) ? (int) $attributes['sid'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_comic_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_comic_archive_shortcode( $atts ) : '<p>Error: Toocheke Comic Archive shortcode method not found.</p>';
-        },
-        array(
-            'sid' => array( 'type' => 'number', 'default' => null ),
-        )
-    );
-
-    // 10. Toocheke Collection Archive Block
-    toocheke_companion_register_block(
-        'collection-archive-block',
-        function( $attributes, $content ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Collection Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'term' => isset( $attributes['term'] ) ? $attributes['term'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_taxonomy_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_taxonomy_archive_shortcode( $atts, '', 'toocheke-collection-archive' ) : '<p>Error: Toocheke Collection Archive shortcode method not found.</p>';
-        },
-        array(
-            'term' => array( 'type' => 'string', 'default' => '' ),
-        )
-    );
-
-    // 11. Toocheke Chapter Archive Block
-    toocheke_companion_register_block(
-        'chapter-archive-block',
-        function( $attributes, $content ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Chapter Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'term' => isset( $attributes['term'] ) ? $attributes['term'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_taxonomy_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_taxonomy_archive_shortcode( $atts, '', 'toocheke-chapter-archive' ) : '<p>Error: Toocheke Chapter Archive shortcode method not found.</p>';
-        },
-        array(
-            'term' => array( 'type' => 'string', 'default' => '' ),
-        )
-    );
-
-    // 12. Toocheke Tag Archive Block
-    toocheke_companion_register_block(
-        'tag-archive-block',
-        function( $attributes, $content ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Tag Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'term' => isset( $attributes['term'] ) ? $attributes['term'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_taxonomy_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_taxonomy_archive_shortcode( $atts, '', 'toocheke-tag-archive' ) : '<p>Error: Toocheke Tag Archive shortcode method not found.</p>';
-        },
-        array(
-            'term' => array( 'type' => 'string', 'default' => '' ),
-        )
-    );
-
-    // 13. Toocheke Location Archive Block
-    toocheke_companion_register_block(
-        'location-archive-block',
-        function( $attributes, $content ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Location Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'term' => isset( $attributes['term'] ) ? $attributes['term'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_taxonomy_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_taxonomy_archive_shortcode( $atts, '', 'toocheke-location-archive' ) : '<p>Error: Toocheke Location Archive shortcode method not found.</p>';
-        },
-        array(
-            'term' => array( 'type' => 'string', 'default' => '' ),
-        )
-    );
-
-    // 14. Toocheke Character Archive Block
-    toocheke_companion_register_block(
-        'character-archive-block',
-        function( $attributes, $content ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Character Archive block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            $atts = array(
-                'term' => isset( $attributes['term'] ) ? $attributes['term'] : null,
-            );
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_taxonomy_archive_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_taxonomy_archive_shortcode( $atts, '', 'toocheke-character-archive' ) : '<p>Error: Toocheke Character Archive shortcode method not found.</p>';
-        },
-        array(
-            'term' => array( 'type' => 'string', 'default' => '' ),
-        )
-    );
-
-    // 15. Toocheke Characters Block
-    toocheke_companion_register_block(
-        'characters-block',
-        function( $attributes ) {
-            global $Toocheke_Companion_Comic_Features;
-            if ( ! ( $Toocheke_Companion_Comic_Features instanceof Toocheke_Companion_Comic_Features ) ) {
-                error_log( 'Toocheke_Companion_Comic_Features instance not available for Characters block render.' );
-                return '<p>Error: Comic Features class not available.</p>';
-            }
-            return method_exists( $Toocheke_Companion_Comic_Features, 'toocheke_characters_shortcode' ) ? $Toocheke_Companion_Comic_Features->toocheke_characters_shortcode( $attributes ) : '<p>Error: Toocheke Characters shortcode method not found.</p>';
-        }
-    );
+function toocheke_companion_editor_config() {
+	$strings = toocheke_companion_block_strings();
+	$config  = array();
+	foreach ( toocheke_companion_manifest() as $slug => $meta ) {
+		$fields = array();
+		$own    = isset( $meta['attributes'] ) ? $meta['attributes'] : array();
+		foreach ( $own as $name => $a ) {
+			$key           = isset( $a['control'] ) && 0 === strpos( $a['control'], 'post:' ) ? $a['control'] : $name;
+			$s             = isset( $strings['fields'][ $key ] ) ? $strings['fields'][ $key ] : array( $name, '' );
+			$fields[ $name ] = array(
+				'label'    => $s[0],
+				'help'     => $s[1],
+				'control'  => isset( $a['control'] ) ? $a['control'] : ( isset( $a['enum'] ) ? 'select' : $a['type'] ),
+				'options'  => isset( $a['enum'] ) ? array_map( null, $a['enum'], isset( $s[2] ) ? $s[2] : $a['enum'] ) : null,
+				'required' => ! empty( $a['toochekeRequired'] ),
+			);
+		}
+		$note_key = 0 === strpos( $slug, 'notify-' ) ? 'notify' : $slug;
+		$config[ $slug ] = array(
+			'fields' => $fields,
+			'note'   => isset( $strings['notes'][ $note_key ] ) ? $strings['notes'][ $note_key ] : '',
+		);
+	}
+	return $config;
 }
-add_action( 'init', 'toocheke_companion_register_all_blocks' );
+
+/**
+ * Renders a block by running its shortcode, then restores any query vars the templates set.
+ *
+ * @param array    $attributes Block attributes.
+ * @param string   $content    Unused.
+ * @param WP_Block $block      Block instance.
+ * @return string
+ */
+function toocheke_companion_render_block( $attributes, $content, $block ) {
+	$slug = substr( $block->name, strlen( 'toocheke-companion/' ) );
+	$tag  = 0 === strpos( $slug, 'notify-' ) ? 'toocheke_' . str_replace( '-', '_', substr( $slug, 0, -6 ) ) : 'toocheke-' . substr( $slug, 0, -6 );
+	if ( ! shortcode_exists( $tag ) ) {
+		return '';
+	}
+
+	$args = '';
+	$meta = toocheke_companion_manifest();
+	foreach ( isset( $meta[ $slug ]['attributes'] ) ? $meta[ $slug ]['attributes'] : array() as $name => $a ) {
+		if ( empty( $attributes[ $name ] ) || ! is_scalar( $attributes[ $name ] ) ) {
+			if ( ! empty( $a['toochekeRequired'] ) ) {
+				return '';
+			}
+			continue;
+		}
+		$param = 'buttonClass' === $name ? 'class' : strtolower( preg_replace( '/[A-Z]/', '_$0', $name ) );
+		$value = str_replace( array( '"', '[', ']' ), '', wp_strip_all_tags( (string) $attributes[ $name ] ) );
+		$args .= ' ' . $param . '="' . $value . '"';
+	}
+
+	$keys  = array( 'series_id', 'limit', 'comics_order', 'link_to', 'comic_order', 'title', 'manga_series_id', 'manga_volume_id', 'term', 'taxonomy' );
+	$saved = array_map( 'get_query_var', $keys );
+	$html  = do_shortcode( '[' . $tag . $args . ']' );
+	foreach ( $keys as $i => $key ) {
+		set_query_var( $key, $saved[ $i ] );
+	}
+
+	return '' === trim( $html ) ? '' : '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
+}
+
+/**
+ * Registers the editor assets and every block.
+ */
+function toocheke_companion_register_blocks() {
+	$handle = 'toocheke-companion-blocks';
+	$dir    = TOOCHEKE_COMPANION_PLUGIN_DIR . 'blocks/';
+
+	wp_register_script(
+		$handle,
+		TOOCHEKE_COMPANION_PLUGIN_URL . 'build/index.js',
+		array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-data', 'wp-core-data', 'wp-i18n', 'wp-server-side-render' ),
+		TOOCHEKE_COMPANION_VERSION,
+		true
+	);
+	wp_set_script_translations( $handle, 'toocheke-companion' );
+
+	// Same stylesheets the front end loads, so previews match. The Toocheke themes bring their own.
+	$base = TOOCHEKE_COMPANION_PLUGIN_URL;
+	$ver  = TOOCHEKE_COMPANION_VERSION;
+	$deps = array( 'toocheke-companion-likes' );
+	wp_register_style( 'toocheke-companion-likes', $base . 'css/toocheke-likes.css', array(), $ver );
+	$theme = wp_get_theme();
+	if ( ! array_intersect( array( $theme->name, $theme->parent_theme ), array( 'Toocheke', 'Toocheke Premium' ) ) ) {
+		wp_register_style( 'toocheke-font-awesome', $base . 'fonts/font-awesome/css/all.min.css', array(), $ver );
+		wp_register_style( 'toocheke-universal-styles', $base . 'css/universal.css', array(), $ver );
+		wp_register_style( 'toocheke-manga-styles', $base . 'css/manga.css', array(), $ver );
+		array_push( $deps, 'toocheke-font-awesome', 'toocheke-universal-styles', 'toocheke-manga-styles' );
+	}
+	wp_register_style( $handle, $base . 'build/index.css', $deps, $ver );
+
+	if ( function_exists( 'wp_register_block_metadata_collection' ) ) {
+		wp_register_block_metadata_collection( $dir, $dir . 'blocks-manifest.php' );
+	}
+	foreach ( array_keys( toocheke_companion_manifest() ) as $slug ) {
+		register_block_type_from_metadata(
+			$dir . $slug,
+			array(
+				'editor_script'   => $handle,
+				'editor_style'    => $handle,
+				'render_callback' => 'toocheke_companion_render_block',
+			)
+		);
+	}
+
+	// Only built when the block editor loads, so the front end pays nothing.
+	add_action(
+		'enqueue_block_editor_assets',
+		function () use ( $handle ) {
+			wp_add_inline_script( $handle, 'window.toochekeBlocks = ' . wp_json_encode( toocheke_companion_editor_config() ) . ';', 'before' );
+		}
+	);
+}
+add_action( 'init', 'toocheke_companion_register_blocks' );
+
+/**
+ * Adds a "Toocheke Comics" category to the block inserter.
+ *
+ * @param array $categories Block categories.
+ * @return array
+ */
+function toocheke_companion_block_category( $categories ) {
+	array_unshift( $categories, array( 'slug' => 'toocheke-companion', 'title' => __( 'Toocheke Comics', 'toocheke-companion' ) ) );
+	return $categories;
+}
+add_filter( 'block_categories_all', 'toocheke_companion_block_category' );

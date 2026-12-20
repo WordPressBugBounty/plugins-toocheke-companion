@@ -1619,7 +1619,7 @@ trait Toocheke_Companion_Notifications
 </p>
 <p style="text-align:center;margin:0;">
 <a href="<?php echo esc_url($login_url); ?>">
-<img src="<?php echo esc_url($button_url); ?>" width="220" height="34" alt="<?php esc_attr_e('Log in with Patreon', 'toocheke-companion'); ?>" style="display:inline-block;border:0;" />
+<img src="<?php echo esc_url($button_url); ?>" width="220" height="33" alt="<?php esc_attr_e('Log in with Patreon', 'toocheke-companion'); ?>" style="display:inline-block;border:0;" />
 </a>
 </p>
         <?php

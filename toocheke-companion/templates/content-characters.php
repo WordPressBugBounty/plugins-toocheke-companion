@@ -161,7 +161,7 @@ if ($paged_characters_list) {
         } else {
             ?>
                                         <img
-                                            src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/default-thumbnail-image.png')); ?>"/>
+                                            src="<?php echo esc_attr(plugins_url('toocheke-companion' . '/img/no-image.svg')); ?>"/>
                                         <?php
 }
         ?>

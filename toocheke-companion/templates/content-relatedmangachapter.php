@@ -24,7 +24,7 @@ $formatted_release_date = $release_date ? (new DateTime($release_date))->format(
             <?php if (has_post_thumbnail()) {
                 the_post_thumbnail('full');
             } else { ?>
-                <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/no-image.png')); ?>" alt="<?php the_title_attribute(); ?>" />
+                <img src="<?php echo esc_url(plugins_url('toocheke-companion/img/no-image.svg')); ?>" alt="<?php the_title_attribute(); ?>" />
             <?php } ?>
         </div>
     </a>

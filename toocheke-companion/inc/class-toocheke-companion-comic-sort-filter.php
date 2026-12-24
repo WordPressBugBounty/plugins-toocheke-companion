@@ -45,7 +45,7 @@ trait Toocheke_Companion_Comic_Sort_Filter
              */
             public function toocheke_companion_year_archive_order($query)
             {
-                if (is_admin() || ! $query->is_main_query()) {
+                if (is_admin() || ! $query->is_main_query() || $query->is_feed()) {
                     return $query;
                 }
 
@@ -82,6 +82,22 @@ trait Toocheke_Companion_Comic_Sort_Filter
                 $query->set('order', $comic_order);
 
                 return $query;
+            }
+
+            /* Comic feeds are always newest first, whatever themes or settings apply to archives. */
+            public function toocheke_companion_comic_feed_order($query)
+            {
+                if (is_admin() || ! $query->is_main_query() || ! $query->is_feed() || $query->is_comment_feed() || $query->is_search()) {
+                    return;
+                }
+
+                $is_comic_feed = in_array('comic', (array) $query->get('post_type'), true)
+                    || $query->is_tax(['collections', 'chapters', 'comic_tags', 'comic_locations', 'comic_characters']);
+
+                if ($is_comic_feed) {
+                    $query->set('orderby', 'date');
+                    $query->set('order', 'DESC');
+                }
             }
 
             /**

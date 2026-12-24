@@ -4,7 +4,7 @@ Contributors: toocheke
 Tags: webcomic, comic, webtoon, manga
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 2.46
+Stable tag: 2.47
 Text Domain: toocheke-companion
 Donate link: https://www.patreon.com/toocheke
 License: GPLv3 or later
@@ -161,6 +161,9 @@ Visit [https://leetoo.net/contact/](https://leetoo.net/contact/) for assistance.
 
 
 == Changelog ==
+
+= 2.47 =
+* FIX: Archive layout and comic ordering settings no longer change the order of RSS feeds.
 
 = 2.46 =
 * NEW: Added new blocks

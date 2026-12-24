@@ -10,7 +10,7 @@ Description: Theme specific functions for the Toocheke WordPress theme.
  * Plugin Name: Toocheke Companion
  * Plugin URI:  https://wordpress.org/plugins/toocheke-companion/
  * Description: Enables posting of comics on your WordPress website. Specifically with the Toocheke WordPress Theme.
- * Version:     2.46
+ * Version:     2.47
  * Author:      Leetoo
  * Author URI:  https://leetoo.net
  * License:     GPLv3 or later
@@ -31,7 +31,7 @@ if (! defined('ABSPATH')) {
 }
 
 if (! defined('TOOCHEKE_COMPANION_VERSION')) {
-    define('TOOCHEKE_COMPANION_VERSION', '2.46');
+    define('TOOCHEKE_COMPANION_VERSION', '2.47');
 }
 
 /**
@@ -366,6 +366,7 @@ class Toocheke_Companion_Comic_Features
         //RSS
         add_filter('request', [$this, 'toocheke_feed_request']);
         add_filter('pre_get_posts', [$this, 'toocheke_feed_post_status']);
+        add_action('pre_get_posts', [$this, 'toocheke_companion_comic_feed_order'], PHP_INT_MAX);
         add_filter('the_excerpt_rss', [$this, 'toocheke_add_metadata_to_rss']);
         add_filter('the_content_feed', [$this, 'toocheke_add_metadata_to_rss']);
         add_action('rss2_item',  [$this, 'toocheke_add_comic_images_to_rss']);

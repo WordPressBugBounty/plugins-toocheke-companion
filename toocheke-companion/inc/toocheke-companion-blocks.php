@@ -176,13 +176,13 @@ function toocheke_companion_register_blocks() {
 add_action( 'init', 'toocheke_companion_register_blocks' );
 
 /**
- * Adds a "Toocheke Comics" category to the block inserter.
+ * Adds a "Toocheke Blocks" category to the block inserter.
  *
  * @param array $categories Block categories.
  * @return array
  */
 function toocheke_companion_block_category( $categories ) {
-	array_unshift( $categories, array( 'slug' => 'toocheke-companion', 'title' => __( 'Toocheke Comics', 'toocheke-companion' ) ) );
+	array_unshift( $categories, array( 'slug' => 'toocheke-companion', 'title' => __( 'Toocheke', 'toocheke-companion' ) ) );
 	return $categories;
 }
 add_filter( 'block_categories_all', 'toocheke_companion_block_category' );

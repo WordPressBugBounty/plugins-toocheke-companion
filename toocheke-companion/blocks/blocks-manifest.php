@@ -8,7 +8,7 @@ return array (
     'title' => 'Toocheke All Series',
     'category' => 'toocheke-companion',
     'icon' => 'list-view',
-    'description' => 'Displays all series from your Toocheke comics.',
+    'description' => 'Displays all comic series on your website.',
     'keywords' => 
     array (
       0 => 'toocheke',

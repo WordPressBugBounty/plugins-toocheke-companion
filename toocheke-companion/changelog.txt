@@ -1,5 +1,8 @@
 Toocheke Companion - Full Changelog
 
+= 2.47 =
+* FIX: Archive layout and comic ordering settings no longer change the order of RSS feeds.
+
 = 2.46 =
 * NEW: Added new blocks
 * UPDATE: Blocks now show a live preview in the editor.

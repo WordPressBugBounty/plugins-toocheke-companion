@@ -117,6 +117,11 @@ class Toocheke_Image_Access_Protection
         return $this->replace_image_urls($html);
     }
 
+    public function protect_html($html)
+    {
+        return $this->replace_image_urls($html);
+    }
+
     /**
      * Replace image URLs with protected proxy URLs
      */

@@ -17,6 +17,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'comicsOrder' => 
@@ -83,6 +84,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -134,6 +136,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -185,6 +188,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -236,6 +240,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -287,6 +292,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -342,6 +348,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -385,6 +392,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -428,6 +436,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -479,6 +488,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'term' => 
@@ -531,6 +541,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'term' => 
@@ -583,6 +594,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'term' => 
@@ -635,6 +647,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'term' => 
@@ -687,6 +700,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'term' => 
@@ -739,6 +753,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -782,6 +797,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -825,6 +841,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -868,6 +885,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -923,6 +941,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -973,6 +992,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -1023,6 +1043,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -1073,6 +1094,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -1123,6 +1145,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -1166,6 +1189,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -1209,6 +1233,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -1260,6 +1285,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'sid' => 
@@ -1311,6 +1337,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -1366,6 +1393,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'title' => 
@@ -1426,6 +1454,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'attributes' => 
     array (
       'series' => 
@@ -1482,6 +1511,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -1525,6 +1555,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,
@@ -1568,6 +1599,7 @@ return array (
       3 => 'manga',
     ),
     'textdomain' => 'toocheke-companion',
+    'editorScript' => 'toocheke-companion-blocks',
     'supports' => 
     array (
       'html' => false,

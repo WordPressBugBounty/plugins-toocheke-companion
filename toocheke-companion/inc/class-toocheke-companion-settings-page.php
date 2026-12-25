@@ -971,6 +971,7 @@ trait Toocheke_Companion_Settings_Page
                         register_setting("toocheke-settings", "toocheke-bilingual-display", ['sanitize_callback' => 'absint']);
                         break;
                     case 'comic_images_options':
+                        Toocheke_PBP_Settings::register();
                         //Option for determining whether to allow the click to enlarge behavior for images
                         add_settings_section("toocheke_image_click_section", "Allow Click to Enlarge for Images", [$this, 'toocheke_render_section_message'], "toocheke-options-page", ['message' => 'This determines whether you can click an image to enlarge on comic pages']);
                         add_settings_field("toocheke-image-click", "Do you want to enable the click to enlarge feature for comic images?", [$this, 'toocheke_image_click_checkbox'], "toocheke-options-page", "toocheke_image_click_section");

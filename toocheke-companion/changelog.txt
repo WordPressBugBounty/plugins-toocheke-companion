@@ -1,5 +1,8 @@
 Toocheke Companion - Full Changelog
 
+= 2.48 =
+* NEW: Panel-by-panel reading for comics and manga chapters, with a panel editor. Turn it on by going to Toocheke → Options → Images.
+
 = 2.47 =
 * FIX: Archive layout and comic ordering settings no longer change the order of RSS feeds.
 

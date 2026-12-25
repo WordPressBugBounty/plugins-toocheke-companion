@@ -1,16 +1,12 @@
 <?php
-/*
-Plugin Name: Toocheke Companion
-Description: Theme specific functions for the Toocheke WordPress theme.
- */
 
 /**
  * Toocheke Companion
  *
  * Plugin Name: Toocheke Companion
  * Plugin URI:  https://wordpress.org/plugins/toocheke-companion/
- * Description: Enables posting of comics on your WordPress website. Specifically with the Toocheke WordPress Theme.
- * Version:     2.47
+ * Description: Publish webcomics, webtoons and manga on WordPress with almost any modern theme.
+ * Version:     2.48
  * Author:      Leetoo
  * Author URI:  https://leetoo.net
  * License:     GPLv3 or later
@@ -31,7 +27,7 @@ if (! defined('ABSPATH')) {
 }
 
 if (! defined('TOOCHEKE_COMPANION_VERSION')) {
-    define('TOOCHEKE_COMPANION_VERSION', '2.47');
+    define('TOOCHEKE_COMPANION_VERSION', '2.48');
 }
 
 /**
@@ -61,6 +57,7 @@ require_once __DIR__ . '/inc/class-toocheke-companion-import-webtoons.php';
 require_once __DIR__ . '/inc/class-toocheke-companion-bulk-upload.php';
 require_once __DIR__ . '/inc/class-toocheke-companion-dashboard-widgets.php';
 require_once __DIR__ . '/inc/class-toocheke-companion-chapter-series-filter.php';
+require_once __DIR__ . '/inc/panel-by-panel/loader.php';
 
 class Toocheke_Companion_Comic_Features
 {

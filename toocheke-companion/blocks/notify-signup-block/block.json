@@ -13,6 +13,7 @@
         "manga"
     ],
     "textdomain": "toocheke-companion",
+    "editorScript": "toocheke-companion-blocks",
     "attributes": {
         "series": {
             "type": "number",

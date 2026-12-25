@@ -2,14 +2,14 @@
 # This file is distributed under the GPLv3 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Toocheke Companion 2.43\n"
+"Project-Id-Version: Toocheke Companion 2.48\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/toocheke-companion\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T02:29:52+00:00\n"
+"POT-Creation-Date: 2026-12-24T23:21:36+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: toocheke-companion\n"
@@ -26,7 +26,7 @@ msgstr ""
 
 #. Description of the plugin
 #: toocheke-companion.php
-msgid "Theme specific functions for the Toocheke WordPress theme."
+msgid "Publish webcomics, webtoons and manga on WordPress with almost any modern theme."
 msgstr ""
 
 #. Author of the plugin
@@ -69,7 +69,9 @@ msgstr ""
 #: inc/class-toocheke-companion-import-webtoons.php:206
 #: inc/class-toocheke-companion-notifications.php:937
 #: inc/class-toocheke-companion-notifications.php:1847
-#: inc/class-toocheke-companion-permalinks.php:45
+#: inc/class-toocheke-companion-permalinks.php:265
+#: inc/toocheke-companion-blocks.php:23
+#: inc/toocheke-companion-blocks.php:31
 #: templates/content-indexmangagrid.php:16
 msgid "Series"
 msgstr ""
@@ -169,7 +171,7 @@ msgstr ""
 #: inc/class-toocheke-companion-bulk-upload.php:966
 #: inc/class-toocheke-companion-cpt-taxonomy.php:404
 #: inc/class-toocheke-companion-cpt-taxonomy.php:614
-#: inc/class-toocheke-companion-permalinks.php:52
+#: inc/class-toocheke-companion-permalinks.php:272
 msgid "Collections"
 msgstr ""
 
@@ -179,7 +181,7 @@ msgstr ""
 #: inc/class-toocheke-companion-cpt-taxonomy.php:607
 #: inc/class-toocheke-companion-dashboard-widgets.php:557
 #: inc/class-toocheke-companion-dashboard-widgets.php:601
-#: inc/class-toocheke-companion-permalinks.php:53
+#: inc/class-toocheke-companion-permalinks.php:273
 #: templates/content-firstmangavolume.php:381
 #: templates/content-latestmangavolume.php:382
 #: templates/content-singlemangavolume.php:292
@@ -190,7 +192,7 @@ msgstr ""
 #: inc/class-toocheke-companion-cpt-taxonomy.php:180
 #: inc/class-toocheke-companion-notifications.php:950
 #: inc/class-toocheke-companion-notifications.php:1848
-#: inc/class-toocheke-companion-permalinks.php:47
+#: inc/class-toocheke-companion-permalinks.php:267
 #: inc/class-toocheke-companion-shortcodes.php:355
 msgid "Manga Series"
 msgstr ""
@@ -435,7 +437,8 @@ msgstr ""
 #: inc/class-toocheke-companion-bulk-upload.php:82
 #: inc/class-toocheke-companion-import-tapas.php:150
 #: inc/class-toocheke-companion-import-webtoons.php:155
-#: inc/class-toocheke-companion-settings-page.php:2823
+#: inc/class-toocheke-companion-settings-page.php:2824
+#: inc/panel-by-panel/class-toocheke-pbp.php:203
 msgid "Remove"
 msgstr ""
 
@@ -508,6 +511,7 @@ msgid "Filling in before “%1$s” (%2$s)."
 msgstr ""
 
 #: inc/class-toocheke-companion-bulk-upload.php:102
+#: inc/toocheke-companion-blocks.php:27
 msgid "Title"
 msgstr ""
 
@@ -686,7 +690,7 @@ msgid "Sun"
 msgstr ""
 
 #: inc/class-toocheke-companion-bulk-upload.php:842
-#: inc/class-toocheke-companion-settings-page.php:3167
+#: inc/class-toocheke-companion-settings-page.php:3168
 msgid "Bulk Upload"
 msgstr ""
 
@@ -737,6 +741,7 @@ msgid "Reverse"
 msgstr ""
 
 #: inc/class-toocheke-companion-bulk-upload.php:873
+#: inc/panel-by-panel/class-toocheke-pbp.php:194
 msgid "Clear all"
 msgstr ""
 
@@ -868,39 +873,39 @@ msgstr ""
 msgid "All series"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:481
+#: inc/class-toocheke-companion-comic-sort-filter.php:497
 #: inc/class-toocheke-companion-cpt-taxonomy.php:79
 #: inc/class-toocheke-companion-dashboard-widgets.php:536
 #: inc/class-toocheke-companion-manga-sort-filter.php:188
 #: inc/class-toocheke-companion-manga-sort-filter.php:216
-#: inc/class-toocheke-companion-settings-page.php:3113
-#: inc/class-toocheke-companion-settings-page.php:3271
+#: inc/class-toocheke-companion-settings-page.php:3114
+#: inc/class-toocheke-companion-settings-page.php:3272
 msgid "All Series"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:495
+#: inc/class-toocheke-companion-comic-sort-filter.php:511
 #: inc/class-toocheke-companion-cpt-taxonomy.php:397
 msgid "All Collections"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:496
+#: inc/class-toocheke-companion-comic-sort-filter.php:512
 #: inc/class-toocheke-companion-cpt-taxonomy.php:424
 #: inc/class-toocheke-companion-dashboard-widgets.php:575
 msgid "All Chapters"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:497
+#: inc/class-toocheke-companion-comic-sort-filter.php:513
 #: inc/class-toocheke-companion-cpt-taxonomy.php:367
 #: inc/class-toocheke-companion-cpt-taxonomy.php:455
 msgid "All Tags"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:498
+#: inc/class-toocheke-companion-comic-sort-filter.php:514
 #: inc/class-toocheke-companion-cpt-taxonomy.php:483
 msgid "All Locations"
 msgstr ""
 
-#: inc/class-toocheke-companion-comic-sort-filter.php:499
+#: inc/class-toocheke-companion-comic-sort-filter.php:515
 #: inc/class-toocheke-companion-cpt-taxonomy.php:511
 msgid "All Characters"
 msgstr ""
@@ -924,7 +929,7 @@ msgid "View Series"
 msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:81
-#: inc/class-toocheke-companion-settings-page.php:3277
+#: inc/class-toocheke-companion-settings-page.php:3278
 msgid "Add New Series"
 msgstr ""
 
@@ -988,8 +993,8 @@ msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:130
 #: inc/class-toocheke-companion-dashboard-widgets.php:282
-#: inc/class-toocheke-companion-settings-page.php:3125
-#: inc/class-toocheke-companion-settings-page.php:3217
+#: inc/class-toocheke-companion-settings-page.php:3126
+#: inc/class-toocheke-companion-settings-page.php:3218
 msgid "All Comics"
 msgstr ""
 
@@ -998,7 +1003,7 @@ msgid "View Comic"
 msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:132
-#: inc/class-toocheke-companion-settings-page.php:3223
+#: inc/class-toocheke-companion-settings-page.php:3224
 msgid "Add New Comic"
 msgstr ""
 
@@ -1046,8 +1051,8 @@ msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:182
 #: inc/class-toocheke-companion-dashboard-widgets.php:613
-#: inc/class-toocheke-companion-settings-page.php:3137
-#: inc/class-toocheke-companion-settings-page.php:3307
+#: inc/class-toocheke-companion-settings-page.php:3138
+#: inc/class-toocheke-companion-settings-page.php:3308
 msgid "All Manga Series"
 msgstr ""
 
@@ -1102,9 +1107,9 @@ msgid "Parent Manga Volume"
 msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:233
-#: inc/class-toocheke-companion-settings-page.php:3149
-#: inc/class-toocheke-companion-settings-page.php:3331
-#: inc/class-toocheke-companion-settings-page.php:3571
+#: inc/class-toocheke-companion-settings-page.php:3150
+#: inc/class-toocheke-companion-settings-page.php:3332
+#: inc/class-toocheke-companion-settings-page.php:3572
 msgid "All Manga Volumes"
 msgstr ""
 
@@ -1164,9 +1169,9 @@ msgid "Parent Manga Chapter"
 msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:283
-#: inc/class-toocheke-companion-settings-page.php:3155
-#: inc/class-toocheke-companion-settings-page.php:3343
-#: inc/class-toocheke-companion-settings-page.php:3592
+#: inc/class-toocheke-companion-settings-page.php:3156
+#: inc/class-toocheke-companion-settings-page.php:3344
+#: inc/class-toocheke-companion-settings-page.php:3593
 msgid "All Manga Chapters"
 msgstr ""
 
@@ -1399,7 +1404,7 @@ msgid "Update Chapter"
 msgstr ""
 
 #: inc/class-toocheke-companion-cpt-taxonomy.php:429
-#: inc/class-toocheke-companion-settings-page.php:3597
+#: inc/class-toocheke-companion-settings-page.php:3598
 msgid "Add New Chapter"
 msgstr ""
 
@@ -1793,7 +1798,7 @@ msgstr ""
 
 #: inc/class-toocheke-companion-dashboard-widgets.php:614
 #: inc/class-toocheke-companion-manga-sort-filter.php:254
-#: inc/class-toocheke-companion-settings-page.php:2933
+#: inc/class-toocheke-companion-settings-page.php:2934
 msgid "All Volumes"
 msgstr ""
 
@@ -2031,6 +2036,7 @@ msgid "Yes"
 msgstr ""
 
 #: inc/class-toocheke-companion-frontend-display.php:454
+#: inc/panel-by-panel/class-toocheke-pbp.php:135
 msgid "Close"
 msgstr ""
 
@@ -3036,8 +3042,8 @@ msgid "Pricing for \"Buy Comic\""
 msgstr ""
 
 #: inc/class-toocheke-companion-metaboxes.php:1973
-#: inc/class-toocheke-companion-settings-page.php:1505
-#: inc/class-toocheke-companion-settings-page.php:1524
+#: inc/class-toocheke-companion-settings-page.php:1506
+#: inc/class-toocheke-companion-settings-page.php:1525
 msgid "Choose an image"
 msgstr ""
 
@@ -3355,17 +3361,18 @@ msgid "Post"
 msgstr ""
 
 #: inc/class-toocheke-companion-notifications.php:1845
-#: inc/class-toocheke-companion-permalinks.php:46
+#: inc/class-toocheke-companion-permalinks.php:266
+#: inc/toocheke-companion-blocks.php:31
 msgid "Comic"
 msgstr ""
 
 #: inc/class-toocheke-companion-notifications.php:1846
-#: inc/class-toocheke-companion-permalinks.php:49
+#: inc/class-toocheke-companion-permalinks.php:269
 msgid "Manga Chapter"
 msgstr ""
 
 #: inc/class-toocheke-companion-notifications.php:1849
-#: inc/class-toocheke-companion-permalinks.php:48
+#: inc/class-toocheke-companion-permalinks.php:268
 msgid "Manga Volume"
 msgstr ""
 
@@ -3398,7 +3405,7 @@ msgid "Email"
 msgstr ""
 
 #: inc/class-toocheke-companion-notifications.php:2010
-#: inc/class-toocheke-companion-settings-page.php:2720
+#: inc/class-toocheke-companion-settings-page.php:2721
 #: templates/content-firstmangaseries.php:196
 #: templates/content-latestmangaseries.php:196
 #: templates/content-singlemangaseries.php:170
@@ -3429,566 +3436,610 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:50
+#: inc/class-toocheke-companion-permalinks.php:270
 msgid "Genres (Series taxonomy)"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:51
-#: inc/class-toocheke-companion-settings-page.php:3289
+#: inc/class-toocheke-companion-permalinks.php:271
+#: inc/class-toocheke-companion-settings-page.php:3290
 msgid "Series Tags"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:54
+#: inc/class-toocheke-companion-permalinks.php:274
 msgid "Manga Genre"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:55
+#: inc/class-toocheke-companion-permalinks.php:275
 msgid "Manga Publisher"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:99
+#: inc/class-toocheke-companion-permalinks.php:299
+msgid "Series in comic URLs"
+msgstr ""
+
+#: inc/class-toocheke-companion-permalinks.php:332
 msgid "IMPORTANT"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:100
+#: inc/class-toocheke-companion-permalinks.php:333
 msgid "If you change any of the settings on this page from the default, go to"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:101
+#: inc/class-toocheke-companion-permalinks.php:334
 msgid "Settings → Permalinks"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:102
+#: inc/class-toocheke-companion-permalinks.php:335
 msgid "and click"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:102
+#: inc/class-toocheke-companion-permalinks.php:335
 msgid "Save Changes"
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:103
+#: inc/class-toocheke-companion-permalinks.php:336
 msgid "so that the new permalink structure can be recognized by WordPress."
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:105
+#: inc/class-toocheke-companion-permalinks.php:338
 msgid "This plugin already flushes the rewrite rules on its own after you save changes here, so existing links should keep working — but visiting Settings → Permalinks and saving is still the most reliable way to make sure WordPress and any caching/security plugin on your site are fully in sync with the new URLs."
 msgstr ""
 
-#: inc/class-toocheke-companion-permalinks.php:109
+#: inc/class-toocheke-companion-permalinks.php:339
 msgid "Customize the URL slugs used for Toocheke Companion's post types and taxonomies below. Each slug must be unique — two items here can never share the same slug, and a slug should never match a WordPress-reserved term (like \"page\" or \"feed\") or something another plugin is already using. If a value you enter conflicts with anything, it's automatically rejected and your previous value is kept instead, so a mistake here can't take your site offline or cause 404 errors."
 msgstr ""
 
+#: inc/class-toocheke-companion-permalinks.php:340
+msgid "The same applies to series slugs when \"Series in comic URLs\" is on: a series whose slug matches any of these is skipped, and its comics keep the regular URL."
+msgstr ""
+
+#: inc/class-toocheke-companion-permalinks.php:352
+msgid "Use the series slug in the URL of comics that belong to a series"
+msgstr ""
+
+#. translators: 1: example URL with series, 2: example URL without series
+#: inc/class-toocheke-companion-permalinks.php:358
+#, php-format
+msgid "Comics in a series use %1$s. Comics without a series keep the regular structure, e.g. %2$s. Old comic URLs redirect to the new ones."
+msgstr ""
+
+#. translators: %s: comma-separated series slugs
+#: inc/class-toocheke-companion-permalinks.php:369
+#, php-format
+msgid "Series that will use this structure: %s"
+msgstr ""
+
+#. translators: %s: comma-separated series slugs
+#: inc/class-toocheke-companion-permalinks.php:380
+#, php-format
+msgid "Skipped because the slug conflicts with a reserved term, another post type or taxonomy, or another series: %s. Their comics keep the regular structure."
+msgstr ""
+
+#. translators: %s: comma-separated series slugs
+#: inc/class-toocheke-companion-permalinks.php:404
+#, php-format
+msgid "These series were skipped because their slug conflicts with a reserved term, another post type or taxonomy, or another series: %s. Their comics keep the regular URL structure. Rename the series slug to fix this."
+msgstr ""
+
+#: inc/class-toocheke-companion-permalinks.php:418
+msgid "Series in comic URLs enabled."
+msgstr ""
+
+#: inc/class-toocheke-companion-permalinks.php:419
+msgid "Series in comic URLs disabled."
+msgstr ""
+
 #. translators: %s: this field's default slug value
-#: inc/class-toocheke-companion-permalinks.php:122
+#: inc/class-toocheke-companion-permalinks.php:437
 #, php-format
 msgid "Default: \"%s\". Changing this will modify the permalink for how this is addressed in the URL. Lowercase letters, numbers, and hyphens only — no spaces or slashes."
 msgstr ""
 
 #. translators: 1: field label, 2: reason the value was rejected
-#: inc/class-toocheke-companion-permalinks.php:160
+#: inc/class-toocheke-companion-permalinks.php:475
 #, php-format
 msgid "\"%1$s\" was not changed: %2$s Your previous value was kept."
 msgstr ""
 
 #. translators: %s: field label
-#: inc/class-toocheke-companion-permalinks.php:177
+#: inc/class-toocheke-companion-permalinks.php:492
 #, php-format
 msgid "\"%s\" cannot be empty and was reset to its default."
 msgstr ""
 
 #. translators: 1: field label, 2: new slug value
-#: inc/class-toocheke-companion-permalinks.php:208
+#: inc/class-toocheke-companion-permalinks.php:523
 #, php-format
 msgid "\"%1$s\" slug updated to \"%2$s\"."
 msgstr ""
 
 #. translators: %s: the rejected slug value
-#: inc/class-toocheke-companion-permalinks.php:278
+#: inc/class-toocheke-companion-permalinks.php:593
 #, php-format
 msgid "\"%s\" is a reserved WordPress term and cannot be used."
 msgstr ""
 
 #. translators: %s: the rejected slug value
-#: inc/class-toocheke-companion-permalinks.php:287
+#: inc/class-toocheke-companion-permalinks.php:602
 #, php-format
 msgid "\"%s\" is already used by another field on this page — each slug must be unique."
 msgstr ""
 
 #. translators: %s: the rejected slug value
-#: inc/class-toocheke-companion-permalinks.php:296
+#: inc/class-toocheke-companion-permalinks.php:611
 #, php-format
 msgid "\"%s\" is already used by another post type or taxonomy on this site."
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1444
+#: inc/class-toocheke-companion-settings-page.php:1445
 msgid "Remove global ComicScout social share image"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1502
-#: inc/class-toocheke-companion-settings-page.php:1507
+#: inc/class-toocheke-companion-settings-page.php:1503
+#: inc/class-toocheke-companion-settings-page.php:1508
 msgid "Upload global ComicScout social share image"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1506
-#: inc/class-toocheke-companion-settings-page.php:1525
+#: inc/class-toocheke-companion-settings-page.php:1507
+#: inc/class-toocheke-companion-settings-page.php:1526
 msgid "Use this image"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1521
-#: inc/class-toocheke-companion-settings-page.php:1526
+#: inc/class-toocheke-companion-settings-page.php:1522
+#: inc/class-toocheke-companion-settings-page.php:1527
 msgid "Replace global ComicScout social share image"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1905
+#: inc/class-toocheke-companion-settings-page.php:1906
 msgid "Enter a value between 1 and 100."
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1923
+#: inc/class-toocheke-companion-settings-page.php:1924
 msgid "Image quality must be between 1 and 100. The value has been reset to 75."
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:1966
+#: inc/class-toocheke-companion-settings-page.php:1967
 msgid "(not supported on this server — will fall back to WebP)"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:2681
+#: inc/class-toocheke-companion-settings-page.php:2682
 msgid "Description"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:2715
+#: inc/class-toocheke-companion-settings-page.php:2716
 msgid "Creator"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:2728
+#: inc/class-toocheke-companion-settings-page.php:2729
 msgid "Release Year"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:2835
+#: inc/class-toocheke-companion-settings-page.php:2836
 msgid "Add Images"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3109
+#: inc/class-toocheke-companion-settings-page.php:3110
 msgid "Welcome to Toocheke!"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3114
-#: inc/class-toocheke-companion-settings-page.php:3272
+#: inc/class-toocheke-companion-settings-page.php:3115
+#: inc/class-toocheke-companion-settings-page.php:3273
 msgid "View and manage all series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3115
-#: inc/class-toocheke-companion-settings-page.php:3127
-#: inc/class-toocheke-companion-settings-page.php:3139
-#: inc/class-toocheke-companion-settings-page.php:3151
-#: inc/class-toocheke-companion-settings-page.php:3157
-#: inc/class-toocheke-companion-settings-page.php:3163
-#: inc/class-toocheke-companion-settings-page.php:3169
-#: inc/class-toocheke-companion-settings-page.php:3219
-#: inc/class-toocheke-companion-settings-page.php:3273
-#: inc/class-toocheke-companion-settings-page.php:3309
-#: inc/class-toocheke-companion-settings-page.php:3333
-#: inc/class-toocheke-companion-settings-page.php:3345
-#: inc/class-toocheke-companion-settings-page.php:3573
-#: inc/class-toocheke-companion-settings-page.php:3594
-#: inc/class-toocheke-companion-settings-page.php:3615
-#: inc/class-toocheke-companion-settings-page.php:3636
+#: inc/class-toocheke-companion-settings-page.php:3116
+#: inc/class-toocheke-companion-settings-page.php:3128
+#: inc/class-toocheke-companion-settings-page.php:3140
+#: inc/class-toocheke-companion-settings-page.php:3152
+#: inc/class-toocheke-companion-settings-page.php:3158
+#: inc/class-toocheke-companion-settings-page.php:3164
+#: inc/class-toocheke-companion-settings-page.php:3170
+#: inc/class-toocheke-companion-settings-page.php:3220
+#: inc/class-toocheke-companion-settings-page.php:3274
+#: inc/class-toocheke-companion-settings-page.php:3310
+#: inc/class-toocheke-companion-settings-page.php:3334
+#: inc/class-toocheke-companion-settings-page.php:3346
+#: inc/class-toocheke-companion-settings-page.php:3574
+#: inc/class-toocheke-companion-settings-page.php:3595
+#: inc/class-toocheke-companion-settings-page.php:3616
+#: inc/class-toocheke-companion-settings-page.php:3637
 msgid "Open"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3119
+#: inc/class-toocheke-companion-settings-page.php:3120
 msgid "Add Series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3120
-#: inc/class-toocheke-companion-settings-page.php:3278
+#: inc/class-toocheke-companion-settings-page.php:3121
+#: inc/class-toocheke-companion-settings-page.php:3279
 msgid "Create a new series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3121
-#: inc/class-toocheke-companion-settings-page.php:3133
-#: inc/class-toocheke-companion-settings-page.php:3145
-#: inc/class-toocheke-companion-settings-page.php:3225
-#: inc/class-toocheke-companion-settings-page.php:3279
-#: inc/class-toocheke-companion-settings-page.php:3315
-#: inc/class-toocheke-companion-settings-page.php:3339
-#: inc/class-toocheke-companion-settings-page.php:3351
-#: inc/class-toocheke-companion-settings-page.php:3578
-#: inc/class-toocheke-companion-settings-page.php:3599
-#: inc/class-toocheke-companion-settings-page.php:3620
-#: inc/class-toocheke-companion-settings-page.php:3641
+#: inc/class-toocheke-companion-settings-page.php:3122
+#: inc/class-toocheke-companion-settings-page.php:3134
+#: inc/class-toocheke-companion-settings-page.php:3146
+#: inc/class-toocheke-companion-settings-page.php:3226
+#: inc/class-toocheke-companion-settings-page.php:3280
+#: inc/class-toocheke-companion-settings-page.php:3316
+#: inc/class-toocheke-companion-settings-page.php:3340
+#: inc/class-toocheke-companion-settings-page.php:3352
+#: inc/class-toocheke-companion-settings-page.php:3579
+#: inc/class-toocheke-companion-settings-page.php:3600
+#: inc/class-toocheke-companion-settings-page.php:3621
+#: inc/class-toocheke-companion-settings-page.php:3642
 msgid "Add"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3126
-#: inc/class-toocheke-companion-settings-page.php:3218
+#: inc/class-toocheke-companion-settings-page.php:3127
+#: inc/class-toocheke-companion-settings-page.php:3219
 msgid "View and manage all comics"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3131
+#: inc/class-toocheke-companion-settings-page.php:3132
 msgid "Add Comic"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3132
-#: inc/class-toocheke-companion-settings-page.php:3224
+#: inc/class-toocheke-companion-settings-page.php:3133
+#: inc/class-toocheke-companion-settings-page.php:3225
 msgid "Create a new comic"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3138
-#: inc/class-toocheke-companion-settings-page.php:3308
+#: inc/class-toocheke-companion-settings-page.php:3139
+#: inc/class-toocheke-companion-settings-page.php:3309
 msgid "View and manage all manga series"
-msgstr ""
-
-#: inc/class-toocheke-companion-settings-page.php:3143
-#: inc/class-toocheke-companion-settings-page.php:3313
-msgid "Add Manga Series"
 msgstr ""
 
 #: inc/class-toocheke-companion-settings-page.php:3144
 #: inc/class-toocheke-companion-settings-page.php:3314
+msgid "Add Manga Series"
+msgstr ""
+
+#: inc/class-toocheke-companion-settings-page.php:3145
+#: inc/class-toocheke-companion-settings-page.php:3315
 msgid "Create a new manga series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3150
-#: inc/class-toocheke-companion-settings-page.php:3332
-#: inc/class-toocheke-companion-settings-page.php:3572
+#: inc/class-toocheke-companion-settings-page.php:3151
+#: inc/class-toocheke-companion-settings-page.php:3333
+#: inc/class-toocheke-companion-settings-page.php:3573
 msgid "View and manage all manga volumes"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3156
-#: inc/class-toocheke-companion-settings-page.php:3344
-#: inc/class-toocheke-companion-settings-page.php:3593
+#: inc/class-toocheke-companion-settings-page.php:3157
+#: inc/class-toocheke-companion-settings-page.php:3345
+#: inc/class-toocheke-companion-settings-page.php:3594
 msgid "View and manage all manga chapters"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3161
+#: inc/class-toocheke-companion-settings-page.php:3162
 msgid "Options"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3162
+#: inc/class-toocheke-companion-settings-page.php:3163
 msgid "Configure theme & plugin settings"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3168
+#: inc/class-toocheke-companion-settings-page.php:3169
 msgid "Schedule, backdate or draft many comics at once"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3174
+#: inc/class-toocheke-companion-settings-page.php:3175
 msgid "Comic Easel Import"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3175
+#: inc/class-toocheke-companion-settings-page.php:3176
 msgid "Import comics from the Comic Easel plugin"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3176
-#: inc/class-toocheke-companion-settings-page.php:3184
-#: inc/class-toocheke-companion-settings-page.php:3192
-#: inc/class-toocheke-companion-settings-page.php:3200
+#: inc/class-toocheke-companion-settings-page.php:3177
+#: inc/class-toocheke-companion-settings-page.php:3185
+#: inc/class-toocheke-companion-settings-page.php:3193
+#: inc/class-toocheke-companion-settings-page.php:3201
 #: inc/toocheke-companion-import-comic-easel.php:113
 #: inc/toocheke-companion-import-comic-easel.php:125
 #: inc/toocheke-companion-import-webcomic.php:365
 msgid "Import"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3182
+#: inc/class-toocheke-companion-settings-page.php:3183
 msgid "Webcomic Import"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3183
+#: inc/class-toocheke-companion-settings-page.php:3184
 msgid "Import comics from the Webcomic plugin"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3190
+#: inc/class-toocheke-companion-settings-page.php:3191
 msgid "Tapas.io Import"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3191
+#: inc/class-toocheke-companion-settings-page.php:3192
 msgid "Import series and episodes from Tapas.io"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3198
+#: inc/class-toocheke-companion-settings-page.php:3199
 msgid "Webtoons Import"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3199
+#: inc/class-toocheke-companion-settings-page.php:3200
 msgid "Import series and episodes from Webtoons"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3213
+#: inc/class-toocheke-companion-settings-page.php:3214
 msgid "Comic Management"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3229
+#: inc/class-toocheke-companion-settings-page.php:3230
 msgid "Comic Collections"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3230
+#: inc/class-toocheke-companion-settings-page.php:3231
 msgid "Manage comic collections"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3231
-#: inc/class-toocheke-companion-settings-page.php:3237
-#: inc/class-toocheke-companion-settings-page.php:3243
-#: inc/class-toocheke-companion-settings-page.php:3249
-#: inc/class-toocheke-companion-settings-page.php:3255
-#: inc/class-toocheke-companion-settings-page.php:3285
-#: inc/class-toocheke-companion-settings-page.php:3291
-#: inc/class-toocheke-companion-settings-page.php:3321
-#: inc/class-toocheke-companion-settings-page.php:3327
+#: inc/class-toocheke-companion-settings-page.php:3232
+#: inc/class-toocheke-companion-settings-page.php:3238
+#: inc/class-toocheke-companion-settings-page.php:3244
+#: inc/class-toocheke-companion-settings-page.php:3250
+#: inc/class-toocheke-companion-settings-page.php:3256
+#: inc/class-toocheke-companion-settings-page.php:3286
+#: inc/class-toocheke-companion-settings-page.php:3292
+#: inc/class-toocheke-companion-settings-page.php:3322
+#: inc/class-toocheke-companion-settings-page.php:3328
 msgid "Manage"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3235
+#: inc/class-toocheke-companion-settings-page.php:3236
 msgid "Comic Chapters"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3236
+#: inc/class-toocheke-companion-settings-page.php:3237
 msgid "Manage comic chapters"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3241
+#: inc/class-toocheke-companion-settings-page.php:3242
 msgid "Comic Tags"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3242
+#: inc/class-toocheke-companion-settings-page.php:3243
 msgid "Manage comic tags"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3247
+#: inc/class-toocheke-companion-settings-page.php:3248
 msgid "Comic Locations"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3248
+#: inc/class-toocheke-companion-settings-page.php:3249
 msgid "Manage comic locations"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3253
+#: inc/class-toocheke-companion-settings-page.php:3254
 msgid "Comic Characters"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3254
+#: inc/class-toocheke-companion-settings-page.php:3255
 msgid "Manage comic characters"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3267
+#: inc/class-toocheke-companion-settings-page.php:3268
 msgid "Series Management"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3283
+#: inc/class-toocheke-companion-settings-page.php:3284
 msgid "Series Genres"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3284
+#: inc/class-toocheke-companion-settings-page.php:3285
 msgid "Manage genres for series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3290
+#: inc/class-toocheke-companion-settings-page.php:3291
 msgid "Manage tags for series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3303
+#: inc/class-toocheke-companion-settings-page.php:3304
 msgid "Manga Series Management"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3319
+#: inc/class-toocheke-companion-settings-page.php:3320
 msgid "Manga Series Genres"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3320
+#: inc/class-toocheke-companion-settings-page.php:3321
 msgid "Manage genres for manga series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3325
+#: inc/class-toocheke-companion-settings-page.php:3326
 msgid "Manga Series Publishers"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3326
+#: inc/class-toocheke-companion-settings-page.php:3327
 msgid "Manage publishers for manga series"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3337
+#: inc/class-toocheke-companion-settings-page.php:3338
 msgid "Add Manga Volume"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3338
-#: inc/class-toocheke-companion-settings-page.php:3577
+#: inc/class-toocheke-companion-settings-page.php:3339
+#: inc/class-toocheke-companion-settings-page.php:3578
 msgid "Create a new manga volume"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3349
+#: inc/class-toocheke-companion-settings-page.php:3350
 msgid "Add Manga Chapter"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3350
-#: inc/class-toocheke-companion-settings-page.php:3598
+#: inc/class-toocheke-companion-settings-page.php:3351
+#: inc/class-toocheke-companion-settings-page.php:3599
 msgid "Create a new manga chapter"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3568
+#: inc/class-toocheke-companion-settings-page.php:3569
 msgid "Manga Volumes Management"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3576
+#: inc/class-toocheke-companion-settings-page.php:3577
 msgid "Add New Volume"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3589
+#: inc/class-toocheke-companion-settings-page.php:3590
 msgid "Manga Chapters Management"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3610
+#: inc/class-toocheke-companion-settings-page.php:3611
 msgid "Slides"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3613
+#: inc/class-toocheke-companion-settings-page.php:3614
 msgid "All Slides"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3614
+#: inc/class-toocheke-companion-settings-page.php:3615
 msgid "View and manage all slides"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3618
+#: inc/class-toocheke-companion-settings-page.php:3619
 msgid "Add New Slide"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3619
+#: inc/class-toocheke-companion-settings-page.php:3620
 msgid "Create a new slide"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3631
+#: inc/class-toocheke-companion-settings-page.php:3632
 msgid "Sponsorships"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3634
+#: inc/class-toocheke-companion-settings-page.php:3635
 msgid "All Sponsorships"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3635
+#: inc/class-toocheke-companion-settings-page.php:3636
 msgid "View and manage all comic sponsorships"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3639
+#: inc/class-toocheke-companion-settings-page.php:3640
 msgid "Add New Sponsorship"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3640
+#: inc/class-toocheke-companion-settings-page.php:3641
 msgid "Create a new comic sponsorship"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3651
+#: inc/class-toocheke-companion-settings-page.php:3652
 msgid "Australian Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3652
+#: inc/class-toocheke-companion-settings-page.php:3653
 msgid "Brazilian Real"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3653
+#: inc/class-toocheke-companion-settings-page.php:3654
 msgid "Canadian Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3654
+#: inc/class-toocheke-companion-settings-page.php:3655
 msgid "Czech Koruna"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3655
+#: inc/class-toocheke-companion-settings-page.php:3656
 msgid "Danish Krone"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3656
+#: inc/class-toocheke-companion-settings-page.php:3657
 msgid "Euro"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3657
+#: inc/class-toocheke-companion-settings-page.php:3658
 msgid "Hong Kong Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3658
+#: inc/class-toocheke-companion-settings-page.php:3659
 msgid "Hungarian Forint"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3659
+#: inc/class-toocheke-companion-settings-page.php:3660
 msgid "Indian Rupee"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3660
+#: inc/class-toocheke-companion-settings-page.php:3661
 msgid "Israeli New Shekel"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3661
+#: inc/class-toocheke-companion-settings-page.php:3662
 msgid "Japanese Yen"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3662
+#: inc/class-toocheke-companion-settings-page.php:3663
 msgid "Malaysian Ringgit"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3663
+#: inc/class-toocheke-companion-settings-page.php:3664
 msgid "Mexican Peso"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3664
+#: inc/class-toocheke-companion-settings-page.php:3665
 msgid "New Taiwan Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3665
+#: inc/class-toocheke-companion-settings-page.php:3666
 msgid "New Zealand Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3666
+#: inc/class-toocheke-companion-settings-page.php:3667
 msgid "Norwegian Krone"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3667
+#: inc/class-toocheke-companion-settings-page.php:3668
 msgid "Philippine Peso"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3668
+#: inc/class-toocheke-companion-settings-page.php:3669
 msgid "Polish Zloty"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3669
+#: inc/class-toocheke-companion-settings-page.php:3670
 msgid "British Pound"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3670
+#: inc/class-toocheke-companion-settings-page.php:3671
 msgid "Russian Ruble"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3671
+#: inc/class-toocheke-companion-settings-page.php:3672
 msgid "Singapore Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3672
+#: inc/class-toocheke-companion-settings-page.php:3673
 msgid "Swedish Krona"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3673
+#: inc/class-toocheke-companion-settings-page.php:3674
 msgid "Swiss Franc"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3674
+#: inc/class-toocheke-companion-settings-page.php:3675
 msgid "Thai Baht"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3675
+#: inc/class-toocheke-companion-settings-page.php:3676
 msgid "United States Dollar"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3676
+#: inc/class-toocheke-companion-settings-page.php:3677
 msgid "United Arab Emirates Dirham"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3677
+#: inc/class-toocheke-companion-settings-page.php:3678
 msgid "Chinese Yuan Renminbi"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3678
+#: inc/class-toocheke-companion-settings-page.php:3679
 msgid "South African Rand"
 msgstr ""
 
-#: inc/class-toocheke-companion-settings-page.php:3881
+#: inc/class-toocheke-companion-settings-page.php:3882
 msgid "Dismiss this tip"
 msgstr ""
 
@@ -4085,6 +4136,363 @@ msgstr ""
 msgid "Any images uploaded now will be moved to private storage immediately and will appear broken in the editor until the post publishes."
 msgstr ""
 
+#: inc/panel-by-panel/class-toocheke-pbp.php:31
+#: inc/panel-by-panel/class-toocheke-pbp.php:134
+#: inc/panel-by-panel/class-toocheke-pbp.php:464
+msgid "Panel-by-Panel"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:48
+msgid "Enable panel-by-panel reading for this post"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:51
+msgid "Pages without panels are shown as a full page. Panels are saved when you click Update."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:136
+msgid "Previous"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:137
+msgid "Next"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:138
+msgid "Panel by panel"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:139
+msgid "Full page"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:140
+#: templates/content-singlemangachapterreader.php:144
+#: templates/content-singlemangavolumereader.php:169
+msgid "Fullscreen"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:141
+msgid "Exit fullscreen"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:142
+msgid "Settings"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:143
+msgid "Dim surrounding panels"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:144
+msgid "Animate transitions"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:145
+msgid "Animations are off because your device asks for reduced motion."
+msgstr ""
+
+#. translators: 1: panel number, 2: panels on the page, 3: page number, 4: total pages.
+#: inc/panel-by-panel/class-toocheke-pbp.php:147
+#, php-format
+msgid "Panel %1$s of %2$s, page %3$s of %4$s"
+msgstr ""
+
+#. translators: 1: page number, 2: total pages.
+#: inc/panel-by-panel/class-toocheke-pbp.php:149
+#, php-format
+msgid "Page %1$s of %2$s"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:150
+msgid "End"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:151
+msgid "Go back"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:152
+msgid "Loading"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:153
+msgid "Panel-by-panel reader"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:178
+msgid "Map panels"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:179
+msgid "Edit panels"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:180
+msgid "No panels (shown as a full page)"
+msgstr ""
+
+#. translators: %d: number of panels.
+#: inc/panel-by-panel/class-toocheke-pbp.php:182
+#, php-format
+msgid "%d panels"
+msgstr ""
+
+#. translators: %d: page number.
+#: inc/panel-by-panel/class-toocheke-pbp.php:184
+#, php-format
+msgid "Page %d"
+msgstr ""
+
+#. translators: %d: image number.
+#: inc/panel-by-panel/class-toocheke-pbp.php:186
+#, php-format
+msgid "Image %d"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:187
+msgid "Default language"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:188
+msgid "2nd language"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:189
+msgid "Chapter pages"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:190
+msgid "Add the comic image first, then come back here to map its panels."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:191
+msgid "This image is not from the Media Library. Insert it with Add Media to map panels."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:192
+msgid "Panel Mapper"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:193
+msgid "Auto-detect panels"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:195
+msgid "Copy previous page layout"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:196
+msgid "Previous page"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:197
+msgid "Next page"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:198
+msgid "Done"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:199
+msgid "Drag on the page to draw a panel. Drag a box to move it, or drag its corner dots to resize it. Order the panels in reading order."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:200
+msgid "Reading order"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:201
+msgid "Move up"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:202
+msgid "Move down"
+msgstr ""
+
+#. translators: %d: panel number.
+#: inc/panel-by-panel/class-toocheke-pbp.php:205
+#, php-format
+msgid "Panel %d"
+msgstr ""
+
+#. translators: %d: number of panels.
+#: inc/panel-by-panel/class-toocheke-pbp.php:207
+#, php-format
+msgid "Found %d panels. Check them and adjust anything that is off."
+msgstr ""
+
+#. translators: %d: number of panels.
+#: inc/panel-by-panel/class-toocheke-pbp.php:209
+#, php-format
+msgid "Found %d panels, but the layout is unusual. Please check them carefully."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:210
+msgid "No separate panels found. Draw them by hand. Pages with borderless or full-bleed art need manual boxes."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:211
+msgid "Auto-detect cannot read this image (it is served from another domain). Draw the panels by hand."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:212
+msgid "Replace the current panels?"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:213
+msgid "This image was replaced, so its old panels were cleared."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:214
+msgid "Auto-detect all unmapped pages"
+msgstr ""
+
+#. translators: 1: current page number, 2: total pages being processed.
+#: inc/panel-by-panel/class-toocheke-pbp.php:216
+msgid "Detecting %1 of %2..."
+msgstr ""
+
+#. translators: %d: number of pages mapped.
+#: inc/panel-by-panel/class-toocheke-pbp.php:218
+#, php-format
+msgid "%d pages mapped."
+msgstr ""
+
+#. translators: %s: list of page numbers.
+#: inc/panel-by-panel/class-toocheke-pbp.php:220
+#, php-format
+msgid "Please map these by hand: %s."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:221
+msgid "Every page already has panels."
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:222
+msgid "Refresh list"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:388
+msgid "Next chapter"
+msgstr ""
+
+#: inc/panel-by-panel/class-toocheke-pbp.php:398
+msgid "Next comic"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:24
+msgid "Panel-by-Panel Reading"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:28
+msgid "Enable panel-by-panel reading"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:30
+msgid "Show the Panel-by-Panel button on"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:32
+msgid "Open automatically on phones"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:41
+msgid "Lets readers step through a page one panel at a time. Mark the panels on each comic or manga chapter edit screen. Turn this off and none of its code loads."
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:43
+msgid "Disabled by TOOCHEKE_PBP_DISABLE in wp-config.php."
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:50
+msgid "Check for Yes"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:58
+msgid "All devices"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:59
+msgid "Phones and tablets only"
+msgstr ""
+
+#: inc/panel-by-panel/loader.php:67
+msgid "Open panel-by-panel view automatically for phone visitors on pages that have panels"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:23
+msgid "Leave empty to include every series."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:24
+msgid "Manga series"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:24
+msgid "Leave empty to include every manga series."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:25
+msgid "Manga volume"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:25
+msgid "Leave empty to include every volume."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:26
+msgid "Limit"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:26
+msgid "Maximum number of comics to display."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:27
+msgid "Overrides the default section title."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:28
+msgid "Term"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:29
+msgid "Button CSS class"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:30
+msgid "Comics order"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:30
+msgid "Default"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:30
+msgid "Ascending"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:30
+msgid "Descending"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:31
+msgid "Link to"
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:34
+msgid "The list is filled in by JavaScript, so it appears on the live page."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:35
+msgid "Needs the Toocheke Premium theme."
+msgstr ""
+
+#: inc/toocheke-companion-blocks.php:185
+msgid "Toocheke"
+msgstr ""
+
 #: inc/toocheke-companion-import-comic-easel.php:93
 msgid "Import From Comic Easel Plugin"
 msgstr ""
@@ -4115,18 +4523,18 @@ msgid "Need to import your comics from Webcomic?"
 msgstr ""
 
 #. translators: Calendar caption: 1: month name, 2: 4-digit year
-#: inc/toocheke-companion-template-functions.php:249
+#: inc/toocheke-companion-template-functions.php:267
 #, php-format
 msgctxt "calendar caption"
 msgid "%1$s %2$s"
 msgstr ""
 
-#: inc/toocheke-companion-template-functions.php:340
+#: inc/toocheke-companion-template-functions.php:358
 msgctxt "daily archives date format"
 msgid "F j, Y"
 msgstr ""
 
-#: inc/toocheke-companion-template-functions.php:342
+#: inc/toocheke-companion-template-functions.php:360
 #, php-format
 msgid "Posts published on %s"
 msgstr ""
@@ -4438,11 +4846,470 @@ msgstr ""
 msgid "Exit"
 msgstr ""
 
-#: templates/content-singlemangachapterreader.php:144
-#: templates/content-singlemangavolumereader.php:169
-msgid "Fullscreen"
-msgstr ""
-
 #: templates/content-singlemangavolumereader.php:138
 msgid "Browse Volumes"
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+msgctxt "block title"
+msgid "Toocheke All Chapters"
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+msgctxt "block description"
+msgid "Displays all chapters, optionally from one series."
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+#: blocks/all-manga-chapters-block/block.json
+#: blocks/all-manga-series-block/block.json
+#: blocks/all-manga-volumes-block/block.json
+#: blocks/all-series-block/block.json
+#: blocks/chapter-archive-block/block.json
+#: blocks/character-archive-block/block.json
+#: blocks/characters-block/block.json
+#: blocks/collection-archive-block/block.json
+#: blocks/comic-archive-block/block.json
+#: blocks/continue-reading-block/block.json
+#: blocks/current-year-block/block.json
+#: blocks/first-comic-block/block.json
+#: blocks/first-manga-series-block/block.json
+#: blocks/first-manga-volume-block/block.json
+#: blocks/latest-chapters-block/block.json
+#: blocks/latest-comic-block/block.json
+#: blocks/latest-comics-block/block.json
+#: blocks/latest-manga-series-block/block.json
+#: blocks/latest-manga-volume-block/block.json
+#: blocks/like-button-block/block.json
+#: blocks/location-archive-block/block.json
+#: blocks/notify-confirmed-block/block.json
+#: blocks/notify-manage-block/block.json
+#: blocks/notify-signup-block/block.json
+#: blocks/notify-unsubscribed-block/block.json
+#: blocks/popular-manga-chapters-block/block.json
+#: blocks/popular-manga-series-block/block.json
+#: blocks/popular-manga-volumes-block/block.json
+#: blocks/scheduled-comics-block/block.json
+#: blocks/tag-archive-block/block.json
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block keyword"
+msgid "toocheke"
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+#: blocks/all-manga-chapters-block/block.json
+#: blocks/all-manga-series-block/block.json
+#: blocks/all-manga-volumes-block/block.json
+#: blocks/all-series-block/block.json
+#: blocks/chapter-archive-block/block.json
+#: blocks/character-archive-block/block.json
+#: blocks/characters-block/block.json
+#: blocks/collection-archive-block/block.json
+#: blocks/comic-archive-block/block.json
+#: blocks/continue-reading-block/block.json
+#: blocks/current-year-block/block.json
+#: blocks/first-comic-block/block.json
+#: blocks/first-manga-series-block/block.json
+#: blocks/first-manga-volume-block/block.json
+#: blocks/latest-chapters-block/block.json
+#: blocks/latest-comic-block/block.json
+#: blocks/latest-comics-block/block.json
+#: blocks/latest-manga-series-block/block.json
+#: blocks/latest-manga-volume-block/block.json
+#: blocks/like-button-block/block.json
+#: blocks/location-archive-block/block.json
+#: blocks/notify-confirmed-block/block.json
+#: blocks/notify-manage-block/block.json
+#: blocks/notify-signup-block/block.json
+#: blocks/notify-unsubscribed-block/block.json
+#: blocks/popular-manga-chapters-block/block.json
+#: blocks/popular-manga-series-block/block.json
+#: blocks/popular-manga-volumes-block/block.json
+#: blocks/scheduled-comics-block/block.json
+#: blocks/tag-archive-block/block.json
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block keyword"
+msgid "comic"
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+#: blocks/all-manga-chapters-block/block.json
+#: blocks/all-manga-series-block/block.json
+#: blocks/all-manga-volumes-block/block.json
+#: blocks/all-series-block/block.json
+#: blocks/chapter-archive-block/block.json
+#: blocks/character-archive-block/block.json
+#: blocks/characters-block/block.json
+#: blocks/collection-archive-block/block.json
+#: blocks/comic-archive-block/block.json
+#: blocks/continue-reading-block/block.json
+#: blocks/current-year-block/block.json
+#: blocks/first-comic-block/block.json
+#: blocks/first-manga-series-block/block.json
+#: blocks/first-manga-volume-block/block.json
+#: blocks/latest-chapters-block/block.json
+#: blocks/latest-comic-block/block.json
+#: blocks/latest-comics-block/block.json
+#: blocks/latest-manga-series-block/block.json
+#: blocks/latest-manga-volume-block/block.json
+#: blocks/like-button-block/block.json
+#: blocks/location-archive-block/block.json
+#: blocks/notify-confirmed-block/block.json
+#: blocks/notify-manage-block/block.json
+#: blocks/notify-signup-block/block.json
+#: blocks/notify-unsubscribed-block/block.json
+#: blocks/popular-manga-chapters-block/block.json
+#: blocks/popular-manga-series-block/block.json
+#: blocks/popular-manga-volumes-block/block.json
+#: blocks/scheduled-comics-block/block.json
+#: blocks/tag-archive-block/block.json
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block keyword"
+msgid "webcomic"
+msgstr ""
+
+#: blocks/all-chapters-block/block.json
+#: blocks/all-manga-chapters-block/block.json
+#: blocks/all-manga-series-block/block.json
+#: blocks/all-manga-volumes-block/block.json
+#: blocks/all-series-block/block.json
+#: blocks/chapter-archive-block/block.json
+#: blocks/character-archive-block/block.json
+#: blocks/characters-block/block.json
+#: blocks/collection-archive-block/block.json
+#: blocks/comic-archive-block/block.json
+#: blocks/continue-reading-block/block.json
+#: blocks/current-year-block/block.json
+#: blocks/first-comic-block/block.json
+#: blocks/first-manga-series-block/block.json
+#: blocks/first-manga-volume-block/block.json
+#: blocks/latest-chapters-block/block.json
+#: blocks/latest-comic-block/block.json
+#: blocks/latest-comics-block/block.json
+#: blocks/latest-manga-series-block/block.json
+#: blocks/latest-manga-volume-block/block.json
+#: blocks/like-button-block/block.json
+#: blocks/location-archive-block/block.json
+#: blocks/notify-confirmed-block/block.json
+#: blocks/notify-manage-block/block.json
+#: blocks/notify-signup-block/block.json
+#: blocks/notify-unsubscribed-block/block.json
+#: blocks/popular-manga-chapters-block/block.json
+#: blocks/popular-manga-series-block/block.json
+#: blocks/popular-manga-volumes-block/block.json
+#: blocks/scheduled-comics-block/block.json
+#: blocks/tag-archive-block/block.json
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block keyword"
+msgid "manga"
+msgstr ""
+
+#: blocks/all-manga-chapters-block/block.json
+msgctxt "block title"
+msgid "Toocheke All Manga Chapters"
+msgstr ""
+
+#: blocks/all-manga-chapters-block/block.json
+msgctxt "block description"
+msgid "Displays all manga chapters, optionally from one series or volume."
+msgstr ""
+
+#: blocks/all-manga-series-block/block.json
+msgctxt "block title"
+msgid "Toocheke All Manga Series"
+msgstr ""
+
+#: blocks/all-manga-series-block/block.json
+msgctxt "block description"
+msgid "Displays all manga series with publisher and genre filters."
+msgstr ""
+
+#: blocks/all-manga-volumes-block/block.json
+msgctxt "block title"
+msgid "Toocheke All Manga Volumes"
+msgstr ""
+
+#: blocks/all-manga-volumes-block/block.json
+msgctxt "block description"
+msgid "Displays all manga volumes, optionally from one manga series."
+msgstr ""
+
+#: blocks/all-series-block/block.json
+msgctxt "block title"
+msgid "Toocheke All Series"
+msgstr ""
+
+#: blocks/all-series-block/block.json
+msgctxt "block description"
+msgid "Displays all comic series on your website."
+msgstr ""
+
+#: blocks/chapter-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Chapter Archive"
+msgstr ""
+
+#: blocks/chapter-archive-block/block.json
+msgctxt "block description"
+msgid "Displays comics from a chapter."
+msgstr ""
+
+#: blocks/character-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Character Archive"
+msgstr ""
+
+#: blocks/character-archive-block/block.json
+msgctxt "block description"
+msgid "Displays comics featuring a character."
+msgstr ""
+
+#: blocks/characters-block/block.json
+msgctxt "block title"
+msgid "Toocheke Characters"
+msgstr ""
+
+#: blocks/characters-block/block.json
+msgctxt "block description"
+msgid "Displays all comic characters."
+msgstr ""
+
+#: blocks/collection-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Collection Archive"
+msgstr ""
+
+#: blocks/collection-archive-block/block.json
+msgctxt "block description"
+msgid "Displays comics from a collection."
+msgstr ""
+
+#: blocks/comic-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Comic Archive"
+msgstr ""
+
+#: blocks/comic-archive-block/block.json
+msgctxt "block description"
+msgid "Displays the comic archive, optionally for one series."
+msgstr ""
+
+#: blocks/continue-reading-block/block.json
+msgctxt "block title"
+msgid "Toocheke Continue Reading"
+msgstr ""
+
+#: blocks/continue-reading-block/block.json
+msgctxt "block description"
+msgid "A button that resumes where the visitor stopped reading. Needs reading-position tracking enabled in the options."
+msgstr ""
+
+#: blocks/current-year-block/block.json
+msgctxt "block title"
+msgid "Toocheke Current Year"
+msgstr ""
+
+#: blocks/current-year-block/block.json
+msgctxt "block description"
+msgid "Outputs the current year, handy for copyright lines."
+msgstr ""
+
+#: blocks/first-comic-block/block.json
+msgctxt "block title"
+msgid "Toocheke First Comic"
+msgstr ""
+
+#: blocks/first-comic-block/block.json
+msgctxt "block description"
+msgid "Displays the very first comic."
+msgstr ""
+
+#: blocks/first-manga-series-block/block.json
+msgctxt "block title"
+msgid "Toocheke First Manga Series"
+msgstr ""
+
+#: blocks/first-manga-series-block/block.json
+msgctxt "block description"
+msgid "Displays the first manga series."
+msgstr ""
+
+#: blocks/first-manga-volume-block/block.json
+msgctxt "block title"
+msgid "Toocheke First Manga Volume"
+msgstr ""
+
+#: blocks/first-manga-volume-block/block.json
+msgctxt "block description"
+msgid "Displays the first manga volume."
+msgstr ""
+
+#: blocks/latest-chapters-block/block.json
+msgctxt "block title"
+msgid "Toocheke Latest Chapters"
+msgstr ""
+
+#: blocks/latest-chapters-block/block.json
+msgctxt "block description"
+msgid "Displays the latest chapters, optionally from one series."
+msgstr ""
+
+#: blocks/latest-comic-block/block.json
+msgctxt "block title"
+msgid "Toocheke Latest Comic"
+msgstr ""
+
+#: blocks/latest-comic-block/block.json
+msgctxt "block description"
+msgid "Displays the very latest comic."
+msgstr ""
+
+#: blocks/latest-comics-block/block.json
+msgctxt "block title"
+msgid "Toocheke Latest Comics"
+msgstr ""
+
+#: blocks/latest-comics-block/block.json
+msgctxt "block description"
+msgid "Displays the latest comics, optionally from one series."
+msgstr ""
+
+#: blocks/latest-manga-series-block/block.json
+msgctxt "block title"
+msgid "Toocheke Latest Manga Series"
+msgstr ""
+
+#: blocks/latest-manga-series-block/block.json
+msgctxt "block description"
+msgid "Displays the latest manga series."
+msgstr ""
+
+#: blocks/latest-manga-volume-block/block.json
+msgctxt "block title"
+msgid "Toocheke Latest Manga Volume"
+msgstr ""
+
+#: blocks/latest-manga-volume-block/block.json
+msgctxt "block description"
+msgid "Displays the latest manga volume."
+msgstr ""
+
+#: blocks/like-button-block/block.json
+msgctxt "block title"
+msgid "Toocheke Like Button"
+msgstr ""
+
+#: blocks/like-button-block/block.json
+msgctxt "block description"
+msgid "Displays a like button for the current post."
+msgstr ""
+
+#: blocks/location-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Location Archive"
+msgstr ""
+
+#: blocks/location-archive-block/block.json
+msgctxt "block description"
+msgid "Displays comics set in a location."
+msgstr ""
+
+#: blocks/notify-confirmed-block/block.json
+msgctxt "block title"
+msgid "Toocheke Notify Confirmed"
+msgstr ""
+
+#: blocks/notify-confirmed-block/block.json
+msgctxt "block description"
+msgid "Page shown after a subscriber confirms their email."
+msgstr ""
+
+#: blocks/notify-manage-block/block.json
+msgctxt "block title"
+msgid "Toocheke Notify Manage"
+msgstr ""
+
+#: blocks/notify-manage-block/block.json
+msgctxt "block description"
+msgid "Page where subscribers manage their preferences."
+msgstr ""
+
+#: blocks/notify-signup-block/block.json
+msgctxt "block title"
+msgid "Toocheke Notify Signup"
+msgstr ""
+
+#: blocks/notify-signup-block/block.json
+msgctxt "block description"
+msgid "Email notification signup form."
+msgstr ""
+
+#: blocks/notify-unsubscribed-block/block.json
+msgctxt "block title"
+msgid "Toocheke Notify Unsubscribed"
+msgstr ""
+
+#: blocks/notify-unsubscribed-block/block.json
+msgctxt "block description"
+msgid "Page shown after a subscriber unsubscribes."
+msgstr ""
+
+#: blocks/popular-manga-chapters-block/block.json
+msgctxt "block title"
+msgid "Toocheke Popular Manga Chapters"
+msgstr ""
+
+#: blocks/popular-manga-chapters-block/block.json
+msgctxt "block description"
+msgid "Displays the most liked manga chapters."
+msgstr ""
+
+#: blocks/popular-manga-series-block/block.json
+msgctxt "block title"
+msgid "Toocheke Popular Manga Series"
+msgstr ""
+
+#: blocks/popular-manga-series-block/block.json
+msgctxt "block description"
+msgid "Displays the most liked manga series."
+msgstr ""
+
+#: blocks/popular-manga-volumes-block/block.json
+msgctxt "block title"
+msgid "Toocheke Popular Manga Volumes"
+msgstr ""
+
+#: blocks/popular-manga-volumes-block/block.json
+msgctxt "block description"
+msgid "Displays the most liked manga volumes."
+msgstr ""
+
+#: blocks/scheduled-comics-block/block.json
+msgctxt "block title"
+msgid "Toocheke Scheduled Comics"
+msgstr ""
+
+#: blocks/scheduled-comics-block/block.json
+msgctxt "block description"
+msgid "Displays comics scheduled for future release."
+msgstr ""
+
+#: blocks/tag-archive-block/block.json
+msgctxt "block title"
+msgid "Toocheke Tag Archive"
+msgstr ""
+
+#: blocks/tag-archive-block/block.json
+msgctxt "block description"
+msgid "Displays comics with a tag."
+msgstr ""
+
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block title"
+msgid "Toocheke Top Ten Comics"
+msgstr ""
+
+#: blocks/top-ten-comics-block/block.json
+msgctxt "block description"
+msgid "Displays the top ten most liked comics."
 msgstr ""

@@ -4,13 +4,13 @@ Contributors: toocheke
 Tags: webcomic, comic, webtoon, manga
 Requires at least: 5.8
 Tested up to: 7.2
-Stable tag: 2.47
+Stable tag: 2.48
 Text Domain: toocheke-companion
 Donate link: https://www.patreon.com/toocheke
 License: GPLv3 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
-Transform your WordPress theme into a platform for publishing your webcomics.
+Publish webcomics, webtoons and manga on WordPress with almost any modern theme.
 
 
 == Description ==
@@ -30,6 +30,7 @@ Comics published with Toocheke Companion can also be discovered through **[Comic
 - Responsive layout optimized for mobile and desktop
 - Dual-version responsive comic support (desktop/mobile)
 - Webtoon-style vertical scrolling support
+- Panel-by-panel reading for comics and manga chapters, with a built-in panel editor and auto-detect
 - Thumbnail-based archive navigation
 - Organize comics into series, chapters, collections and character/location tags
 - Built-in social sharing, likes, bookmarks, and age verification
@@ -48,7 +49,7 @@ Comics published with Toocheke Companion can also be discovered through **[Comic
 
 == Usage ==
 
-Toocheke Companion enables you to display comics using either shortcodes or the WordPress Block Editor. Create a page or post and insert the desired block or shortcode.
+Toocheke Companion lets you add comic and manga chapter features to any page or post, using either shortcodes or the WordPress Block Editor.
 
 ### Available Shortcodes
 
@@ -97,36 +98,34 @@ Toocheke Companion enables you to display comics using either shortcodes or the 
 15. **Toocheke Characters**  
     `[toocheke-characters]`
 
-You can also display Manga features with the following shortcodes
-
-1. **All Manga Series**  
+16. **All Manga Series**  
     `[toocheke-all-manga-series]` or `[toocheke-all-manga-series title="Your Title Here"]`
 
-2. **All Manga Volumes**  
+17. **All Manga Volumes**  
     `[toocheke-all-manga-volumes]`, `[toocheke-all-manga-volumes title="Your Title Here"]`, or `[toocheke-all-manga-volumes sid="####"]` (`sid` filters to volumes belonging to a specific Manga Series ID)
 
-3. **All Manga Chapters**  
+18. **All Manga Chapters**  
     `[toocheke-all-manga-chapters]`, `[toocheke-all-manga-chapters title="Your Title Here"]`, `[toocheke-all-manga-chapters sid="####"]`, or `[toocheke-all-manga-chapters sid="####" vid="####"]` (`sid` filters to chapters belonging to a Manga Series ID, `vid` further filters to a specific Manga Volume ID)
 
-4. **Popular Manga Series**  
+19. **Popular Manga Series**  
     `[toocheke-popular-manga-series]` or `[toocheke-popular-manga-series title="Your Title Here"]`
 
-5. **Popular Manga Volumes**  
+20. **Popular Manga Volumes**  
     `[toocheke-popular-manga-volumes]` or `[toocheke-popular-manga-volumes title="Your Title Here"]`
 
-6. **Popular Manga Chapters**  
+21. **Popular Manga Chapters**  
     `[toocheke-popular-manga-chapters]` or `[toocheke-popular-manga-chapters title="Your Title Here"]`
     
-7. **First Manga Series**  
+22. **First Manga Series**  
     `[toocheke-first-manga-series]`
 
-8. **Latest Manga Series**  
+23. **Latest Manga Series**  
     `[toocheke-latest-manga-series]`
 
-9. **First Manga Volume**  
+24. **First Manga Volume**  
     `[toocheke-first-manga-volume]` or `[toocheke-first-manga-volume sid="####"]`
 
-10. **Latest Manga Volume**  
+25. **Latest Manga Volume**  
     `[toocheke-latest-manga-volume]` or `[toocheke-latest-manga-volume sid="####"]`
 
 == Frequently Asked Questions ==
@@ -162,47 +161,10 @@ Visit [https://leetoo.net/contact/](https://leetoo.net/contact/) for assistance.
 
 == Changelog ==
 
-= 2.47 =
-* FIX: Archive layout and comic ordering settings no longer change the order of RSS feeds.
+= 2.48 =
+* NEW: Panel-by-panel reading for comics and manga chapters, with a panel editor. Turn it on by going to Toocheke → Options → Images.
 
-= 2.46 =
-* NEW: Added new blocks
-* UPDATE: Blocks now show a live preview in the editor.
-* UPDATE: Comic links now include the series ID when a comic belongs to a series.
-
-= 2.45 =
-* NEW: Option to use the series slug in comic URLs (e.g. /series-slug/comic-slug) under Options > Navigation > Permalinks.
-
-= 2.44 =
-* FIX: Comic and series editor fields no longer corrupt HTML quotes on save (WordPress 7.2).
-
-= 2.43 =
-* NEW: Manga reader remembers your one-page or two-page choice.
-* NEW: Manga reader shows an exit button in fullscreen mode.
-
-= 2.42 =
-* TWEAK: Updated scripts for jQuery 4 compatibility.
-* Tested with WordPress 7.2.
-
-= 2.41 =
-* NEW: Added analytics dashboard widget.
-
-= 2.40 =
-* SECURITY: Improved sanitization and escaping of comic and series fields.
-
-= 2.39 =
-* SECURITY: Improved permission checks for importers to help prevent unauthorized actions.
-
-= 2.38 =
-* FIX: Bulk Upload now schedules any number of pages per day instead of stopping at 10.
-* NEW: Bulk Upload shows a notice when image protection is on for scheduled comics.
-
-= 2.37 =
-* NEW: Bulk Upload lets you upload many comic pages and schedule, backdate, or save them as drafts in one go, with undo.
-* FIX: Manga readers now show a spinner while a page loads and preload the next pages for faster page turns.
-* FIX: The 2 pages button now works when the default is set to 1 page.
-
-For older versions, see the full changelog: https://plugins.svn.wordpress.org/toocheke-companion/trunk/changelog.txt
+For older versions, see the [full changelog](https://plugins.svn.wordpress.org/toocheke-companion/trunk/changelog.txt).
 
 == Licenses & Credits ==
 
